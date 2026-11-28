@@ -162,7 +162,7 @@ in
     vpn.enable = true;
     vscode.enable = false;
     waybar.enable = false;
-    waydroid.enable = true;
+    waydroid.enable = false;
     windmill.enable = true;
     xserver.enable = true;
     zen-browser.enable = true;
