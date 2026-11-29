@@ -110,7 +110,7 @@ in
 
     python.enable = true;
     radio.enable = true;
-    sddm.enable = false;
+    sddm.enable = true;
 
     sims4 = {
       enable = true;
