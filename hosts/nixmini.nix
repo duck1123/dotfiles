@@ -83,6 +83,8 @@ in
   };
 
   nixos.enable = true;
+  # home-manager runs in the NixOS config, so Crystal Forge deploys it too.
+  home-manager.embedded = true;
 
   pubkey = "";
 

@@ -150,6 +150,21 @@ def resolve-targets [
     $targets.os = false
   }
 
+  # A home-manager.embedded host has no standalone home: its os target covers it.
+  # Implicit home is dropped; an explicit one fails. --all already skips such hosts.
+  if $targets.home and (not $all) {
+    let name = (if ($host | is-empty) { sys host | get hostname | str lowercase } else { $host })
+    let embedded = (try { (host-info $name).homeManagerEmbedded? | default false } catch { false })
+    if $embedded {
+      if ($only | is-empty) {
+        print $"note: ($name)'s home-manager is part of its NixOS config \(home-manager.embedded\), skipping home"
+        $targets.home = false
+      } else {
+        error make {msg: $"($name)'s home-manager is part of its NixOS config \(home-manager.embedded\): use the os target"}
+      }
+    }
+  }
+
   $targets
 }
 

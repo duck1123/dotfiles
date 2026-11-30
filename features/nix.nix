@@ -49,7 +49,12 @@
     };
 
   homeManager =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       # Used by scripts/nur.nu: nom for builds, statix for `nur lint`
       home.packages = with pkgs; [
@@ -64,7 +69,8 @@
         statix
       ];
 
-      nix.package = pkgs.nix;
+      # Embedded in NixOS, home-manager sets it to the system's nix instead.
+      nix.package = lib.mkDefault pkgs.nix;
 
       nix.settings = {
         substituters = config.host.features.nix.substituters;

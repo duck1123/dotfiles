@@ -73,8 +73,17 @@ From that the registry generates:
 
 - `inputs.self.hosts.<hostname>`: the data, evaluated once, exposed read-only to generic/NixOS/home-manager modules as `config.hosts` (`modules/options/hosts-options.nix`)
 - `modules.homeManager.<hostname>` / `modules.nixos.<hostname>`, published unwrapped so merge order matches a hand-written module
-- `homeConfigurations.<homeConfigurationName>` for every host with `modules.homeManager` (`[ base <hostname> ]`, plus `host = config.hosts.<hostname>`)
+- `homeConfigurations.<homeConfigurationName>` for every host with `modules.homeManager` (`[ base <hostname> ]`, plus `host = config.hosts.<hostname>`), unless `home-manager.embedded` is set
 - `nixosConfigurations.<hostname>` for every host with `modules.nixos` and `nixos.enable`, via `mkNixos` from `modules/flake/lib/+mk-os.nix`, plus `host = config.hosts.<hostname>`. A WSL host imports `inputs.self.modules.nixos.wsl` from its own `modules.nixos` (see `vavirl-pw0bwnq8`).
+
+### Home-manager on NixOS hosts
+
+A NixOS host that also has `modules.homeManager` carries its home in the system closure, so whatever builds the system (Crystal Forge, `nur build os`) builds and caches the home too. How depends on `home-manager.embedded`:
+
+- **Standalone** (the default): the system pins `homeConfigurations.<name>.activationPackage` through `system.extraDependencies`. Activating it is still `nur switch home`.
+- **Embedded** (`home-manager.embedded = true`; nasnix, edgenix, nixmini): the same home modules run as `home-manager.users.<username>` through the home-manager NixOS module, so a NixOS switch (`nur switch os`, or a Crystal Forge deploy) activates home as well. The host has no `homeConfigurations` entry, and `nur` skips or refuses its `home` target. It uses `useGlobalPkgs`, so a host's home module can't set `nixpkgs.*` (put it in `modules.nixos`), and the HM-side stylix overlays and auto-import are off (the NixOS stylix covers both). Clobbered files are moved to `<file>.hm-backup`.
+
+Home-manager-only hosts (steamdeck, frame) aren't affected.
 
 Host modules don't set `host` themselves; anything else that imports `modules.<class>.<hostname>` has to.
 

@@ -3,14 +3,15 @@
 #   nix build .#docs     # site in result/share/doc/dotfiles
 #   nur docs             # build and open it
 #
-# Options come from a real host's evaluation (edgenix), filtered to those
+# Options come from a real host's evaluation (inspernix), filtered to those
 # declared in this repo, so nixpkgs/home-manager options are left out. The
 # `host` tree is identical on every host, so one host is enough.
 { inputs, lib, ... }:
 let
   inherit (inputs) self;
 
-  docHost = "edgenix";
+  # A host with a standalone homeConfigurations entry (not home-manager.embedded).
+  docHost = "inspernix";
   nixosOptions = self.nixosConfigurations.${docHost}.options;
   homeOptions = self.homeConfigurations."duck@${docHost}".options;
 

@@ -19,7 +19,7 @@ Host lists and `--host` resolution come from `nix eval --json .#hostInfo` (the w
 
 ## Build and switch
 
-Both commands take positional targets `os`, `home` and `k8s`. With no target they act on `os` and `home`; `k8s` is opt-in only. On a host that isn't NixOS (e.g. steamdeck, vallen), a plain local `nur build`/`nur switch` quietly skips `os`; naming `os` explicitly, or passing `--host`/`--all`, makes it fail instead.
+Both commands take positional targets `os`, `home` and `k8s`. With no target they act on `os` and `home`; `k8s` is opt-in only. On a host that isn't NixOS (e.g. steamdeck, vallen), a plain local `nur build`/`nur switch` quietly skips `os`; naming `os` explicitly, or passing `--host`/`--all`, makes it fail instead. On a `home-manager.embedded` host (nasnix, edgenix, nixmini) home-manager is part of the NixOS config, so `os` covers it: `home` is skipped when no target is named, and naming it fails. `--all` builds such hosts' `os` only.
 
 ### `nur build`
 
@@ -44,7 +44,7 @@ nur switch                     # home-manager + NixOS on this host
 nur switch home                # home-manager only
 nur switch os                  # NixOS only
 nur switch os --boot           # make the new NixOS generation the boot default without activating it
-nur switch --host edgenix      # build locally, copy to edgenix, activate home + os there
+nur switch --host inspernix    # build locally, copy to inspernix, activate home + os there
 nur switch --host edgenix os   # same, NixOS only
 nur switch k8s                 # build manifests, review in magit, confirm, push = deploy
 nur switch k8s --no-review     # same without the review/confirmation
@@ -74,7 +74,7 @@ nur switch k8s --no-review     # same without the review/confirmation
 | `nur format` | Run `nixfmt` on every `.nix` file |
 | `nur lint` / `nur lint nix` | `statix check .` |
 | `nur lint nushell` | `nu-lint`, failing on warnings as well as errors. Not part of `nur lint`/`nur ci` yet because of existing warnings in `scripts/nur.nu`. |
-| `nur docs [--print]` | Build `.#docs`, the option reference (`host.*` including every feature, plus other repo-declared NixOS and home-manager options), and open it with `xdg-open`. `--print` only prints the `file://` URL. Built by `modules/flake/docs.nix` from edgenix's evaluation, with `nixosOptionsDoc` and mdBook. |
+| `nur docs [--print]` | Build `.#docs`, the option reference (`host.*` including every feature, plus other repo-declared NixOS and home-manager options), and open it with `xdg-open`. `--print` only prints the `file://` URL. Built by `modules/flake/docs.nix` from inspernix's evaluation (a host with a standalone home), with `nixosOptionsDoc` and mdBook. |
 
 Flake inputs are updated with plain `nix flake update`; there's no task for it.
 
