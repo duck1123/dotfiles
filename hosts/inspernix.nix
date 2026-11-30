@@ -11,6 +11,7 @@ in
   environments = {
     primary = "niri";
     budgie.enable = true;
+    cosmic.enable = true;
     gnome.enable = false;
     hyprland.enable = false;
     # niri.enable = true;
