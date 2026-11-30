@@ -175,7 +175,7 @@
     "enable": false
   },
   "navidrome": {
-    "enable": false,
+    "enable": true,
     "pins": {
       "data": "pvc-883bbf8c-bcb0-48e6-a6d3-b68277d13af8"
     }
