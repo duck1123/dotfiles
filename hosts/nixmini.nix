@@ -75,7 +75,12 @@ in
       };
     };
 
-    tailscale.enable = true;
+    # Failover subnet router for nasnix: Tailscale fails over to another
+    # advertiser of the same route when the primary goes offline.
+    tailscale = {
+      enable = true;
+      advertiseRoutes = [ "192.168.0.0/24" ];
+    };
     vscode.enable = false;
     xserver.enable = true;
     zen-browser.enable = true;
