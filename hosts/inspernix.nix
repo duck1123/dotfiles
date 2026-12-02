@@ -93,7 +93,6 @@ in
           antigravity
           bespokesynth
           cheese
-          clonehero
           comical
           comigo
           dig

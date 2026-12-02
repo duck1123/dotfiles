@@ -3,6 +3,7 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
+        clonehero
         dolphin-emu
         # heroic
         itch
