@@ -171,6 +171,16 @@
           # changes whenever the pod restarts.
           trust_forwarded_builder_https = true;
           trustedProxyCidrs = [ "10.42.3.0/24" ];
+
+          # Evaluation runs here on the server, not on the builder. The
+          # upstream defaults (2 workers, unit capped at 75% of RAM) assume a
+          # dedicated host; nixmini is also a k3s/Longhorn node, and a full
+          # eval OOM'd it and faulted every single-replica volume on it.
+          # Keep the eval to one worker inside a 10G unit; the per-worker
+          # budget is auto-sized from the unit's memory.max.
+          eval_workers = 1;
+          systemd_memory_high = "8G";
+          systemd_memory_max = "10G";
         };
 
         build = {
