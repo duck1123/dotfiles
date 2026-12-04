@@ -14,6 +14,13 @@
       path = "${config.devDefaults.nasBase}/Videos";
     };
 
+    # Needs the StashGenerated share created on the NAS first.
+    generated = {
+      enable = true;
+      server = config.devDefaults.nasHost;
+      path = "${config.devDefaults.nasBase}/StashGenerated";
+    };
+
     enableGPU = true;
   };
 }

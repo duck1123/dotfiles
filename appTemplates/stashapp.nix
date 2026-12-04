@@ -72,6 +72,30 @@ rec {
       };
     };
 
+    # Stash's regenerable output (transcodes, previews, sprites, markers).
+    # Mounted over /root/.stash/generated, which is the `generated` path in
+    # Stash's config.yml, so it moves off the config volume without a config
+    # change. Everything in it can be rebuilt by Stash's Generate task.
+    generated = {
+      enable = mkOption {
+        description = mdDoc "Keep generated files on an NFS share instead of the config volume";
+        type = types.bool;
+        default = false;
+      };
+
+      server = mkOption {
+        description = mdDoc "NFS server hostname/IP for generated files";
+        type = types.str;
+        default = "nasnix";
+      };
+
+      path = mkOption {
+        description = mdDoc "NFS server path for generated files";
+        type = types.str;
+        default = "/mnt/stash-generated";
+      };
+    };
+
     pgid = mkOption {
       description = mdDoc "The group ID";
       type = types.int;
@@ -190,6 +214,12 @@ rec {
                         name = "data";
                       }
                     ]
+                    ++ (lib.optionals cfg.generated.enable [
+                      {
+                        mountPath = "/root/.stash/generated";
+                        name = "generated";
+                      }
+                    ])
                     ++ (lib.optionals cfg.enableGPU (
                       if cfg.vaapiRenderDevice != "" then
                         [
@@ -224,6 +254,12 @@ rec {
                   persistentVolumeClaim.claimName = "${name}-${name}-data";
                 }
               ]
+              ++ (lib.optionals cfg.generated.enable [
+                {
+                  name = "generated";
+                  persistentVolumeClaim.claimName = "${name}-${name}-generated";
+                }
+              ])
               ++ (lib.optionals cfg.enableGPU (
                 if cfg.vaapiRenderDevice != "" then
                   [
@@ -299,6 +335,14 @@ rec {
             accessModes = [ "ReadWriteOnce" ];
             resources.requests.storage = "100Gi";
           };
+    }
+    // lib.optionalAttrs cfg.generated.enable {
+      "${name}-${name}-generated".spec = {
+        accessModes = [ "ReadWriteMany" ];
+        resources.requests.storage = "1Gi";
+        storageClassName = "";
+        volumeName = "${name}-${name}-generated-nfs";
+      };
     };
 
     services.${name}.spec = {
@@ -320,32 +364,62 @@ rec {
     };
 
     # Create NFS PersistentVolume for data when NFS is enabled
-    persistentVolumes = lib.optionalAttrs cfg.nfs.enable {
-      "${name}-${name}-data-nfs" = {
-        apiVersion = "v1";
-        kind = "PersistentVolume";
-        metadata = {
-          name = "${name}-${name}-data-nfs";
+    persistentVolumes =
+      lib.optionalAttrs cfg.nfs.enable {
+        "${name}-${name}-data-nfs" = {
+          apiVersion = "v1";
+          kind = "PersistentVolume";
+          metadata = {
+            name = "${name}-${name}-data-nfs";
+          };
+          spec = {
+            capacity = {
+              storage = "1Ti";
+            };
+            accessModes = [ "ReadWriteMany" ];
+            mountOptions = [
+              "nolock"
+              "nfsvers=3"
+              "noexec"
+              "soft"
+              "timeo=30"
+            ];
+            nfs = {
+              server = cfg.nfs.server;
+              path = cfg.nfs.path;
+            };
+            persistentVolumeReclaimPolicy = "Retain";
+          };
         };
-        spec = {
-          capacity = {
-            storage = "1Ti";
+      }
+      // lib.optionalAttrs cfg.generated.enable {
+        "${name}-${name}-generated-nfs" = {
+          apiVersion = "v1";
+          kind = "PersistentVolume";
+          metadata = {
+            name = "${name}-${name}-generated-nfs";
           };
-          accessModes = [ "ReadWriteMany" ];
-          mountOptions = [
-            "nolock"
-            "nfsvers=3"
-            "noexec"
-            "soft"
-            "timeo=30"
-          ];
-          nfs = {
-            server = cfg.nfs.server;
-            path = cfg.nfs.path;
+          spec = {
+            capacity = {
+              storage = "500Gi";
+            };
+            accessModes = [ "ReadWriteMany" ];
+            # hard, not soft: this mount is write-heavy (transcodes), and soft
+            # mounts have been leaving zero holes in media writes (ticket
+            # esn8xx0Jqh2v).
+            mountOptions = [
+              "nolock"
+              "nfsvers=3"
+              "noexec"
+              "hard"
+            ];
+            nfs = {
+              server = cfg.generated.server;
+              path = cfg.generated.path;
+            };
+            persistentVolumeReclaimPolicy = "Retain";
           };
-          persistentVolumeReclaimPolicy = "Retain";
         };
       };
-    };
   };
 }
