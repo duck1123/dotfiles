@@ -258,6 +258,14 @@
                   "--kubelet-arg=system-reserved=cpu=500m,memory=1Gi"
                   "--kubelet-arg=kube-reserved=cpu=500m,memory=1Gi"
                 ]
+                # Image GC has to start before Longhorn's limit. Longhorn stops scheduling
+                # on a disk under 25% free (75% used), but the kubelet's defaults (85/80)
+                # don't prune unused images until then. On 2026-12-04 nixmini had 117G in
+                # containerd when its disk filled and every Longhorn replica there faulted.
+                ++ [
+                  "--kubelet-arg=image-gc-high-threshold=65"
+                  "--kubelet-arg=image-gc-low-threshold=55"
+                ]
                 # CoreDNS forwards to this file instead of the host's /etc/resolv.conf,
                 # which DHCP fills with the ISP's IPv6 resolvers. Those time out from
                 # here, and pods can't reach the router's link-local entry, so CoreDNS
