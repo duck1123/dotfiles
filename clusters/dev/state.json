@@ -303,7 +303,7 @@
     "pins": {
       "config": "pvc-9d446279-6623-466b-9937-143eeca518ca"
     },
-    "replicas": 1
+    "replicas": 0
   },
   "storybook": {
     "enable": false
