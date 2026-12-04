@@ -9,7 +9,7 @@ rec {
   uses-replicas = true;
 
   volumes = cfg: {
-    config.size = "200Gi";
+    config.size = "10Gi";
   };
 
   extraOptions = {

@@ -301,7 +301,7 @@
   "stashapp": {
     "enable": true,
     "pins": {
-      "config": "pvc-9d446279-6623-466b-9937-143eeca518ca"
+      "config": "pvc-bac69e48-928f-4396-99c7-bdf9ffb1ee3d"
     },
     "replicas": 0
   },
