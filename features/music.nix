@@ -9,6 +9,8 @@
         # Multi-track hard disk recording software
         ardour
 
+        bespokesynth
+
         # obs-studio
 
         # Audio plugin host
@@ -19,11 +21,15 @@
 
         guitarix
 
+        helio-workstation
+
         # Advanced drum machine
         hydrogen
 
         # DAW similar to FL Studio (music production software)
         # lmms
+
+        muse
 
         musescore
 

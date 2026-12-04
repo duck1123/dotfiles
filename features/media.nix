@@ -32,12 +32,15 @@
       (lib.mkIf media.enable {
         home.packages = with pkgs; [
           selfPkgs.caldera-amp
+          comical
+          comigo
           cozy
           ffmpeg
           mpv
           playerctl
           plex
           plexamp
+          qcomicbook
           vlc
           yt-dlp
           youtube-tui

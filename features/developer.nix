@@ -39,6 +39,7 @@
         # fish
         # gcc9
         # gnumake
+        gh
         go
         gum
         jet
@@ -50,6 +51,7 @@
         sqlite
         # sqsh
         soap-cli
+        usbimager
         vscode
         yq-go # used by scripts/k8s-bootstrap-argocd-repo.sh and k8s-post-process-manifests.nu
       ];

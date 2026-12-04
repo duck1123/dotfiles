@@ -24,6 +24,9 @@
             brotab
             byobu
             curl
+            feh
+            ffmpeg
+            geeqie
             glow
             gnupg
             hstr
