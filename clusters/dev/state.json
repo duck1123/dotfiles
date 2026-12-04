@@ -9,7 +9,7 @@
     "enable": false
   },
   "autokuma": {
-    "enable": true
+    "enable": false
   },
   "bookorbit": {
     "enable": true,
@@ -90,7 +90,7 @@
     "enable": false
   },
   "home-assistant": {
-    "enable": true,
+    "enable": false,
     "pins": {
       "config": "pvc-fbf41b36-718b-4942-bbe1-adf65e5bc7d1"
     }
@@ -112,7 +112,7 @@
     "enable": false
   },
   "kite": {
-    "enable": true,
+    "enable": false,
     "pins": {
       "data": "pvc-0ef43a60-ec9c-4a49-8da3-a38827d3c53a"
     }
@@ -175,7 +175,7 @@
     "enable": false
   },
   "navidrome": {
-    "enable": true,
+    "enable": false,
     "pins": {
       "data": "pvc-883bbf8c-bcb0-48e6-a6d3-b68277d13af8"
     }
