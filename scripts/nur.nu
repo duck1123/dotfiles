@@ -2591,6 +2591,45 @@ export def "nur nas archive-adopt" [
   nas-archive-start $path ["--adopt"] $bwlimit
 }
 
+# Normalize a media share's modes on the NAS: directories 775, files 664
+# (no exec bits, no world-write; uid/gid 1000 apps can still write). Runs on
+# the NAS as duck, so it's fast and only touches files duck owns. chmod drops
+# a file's ugacl entry until UGOS reapplies it at boot (docs/nas.md), which
+# is harmless: the modes alone already grant access.
+export def "nur nas fix-perms" [
+  path: string        # Under /volume1, e.g. "Music" or "Music/The Lonely Island"
+  --dry-run           # Count what would change; change nothing
+  --dir-mode: string = "775"
+  --file-mode: string = "664"
+]: nothing -> nothing {
+  let rel = ($path | str trim --char "/")
+  if ($rel | is-empty) or ($rel | str starts-with "@") or ($rel | split row "/" | any { |p| $p == ".." }) {
+    error make {msg: $"Refusing path '($path)': give a share \(or a folder in one\) under /volume1, not a UGOS @ folder"}
+  }
+  for m in [$dir_mode $file_mode] {
+    if ($m !~ '^[0-7]{3,4}$') { error make {msg: $"Not an octal mode: ($m)"} }
+  }
+  let root = (sh-quote $"/volume1/($rel)")
+  let action = if $dry_run { "-print" } else { "-print -exec chmod {mode} {} +" }
+  let find = { |type, mode|
+    $"find ($root) -type ($type) -user duck ! -perm ($mode) ($action | str replace '{mode}' $mode) | wc -l"
+  }
+  let script = $"set -e
+[ -d ($root) ] || { echo \"No such folder: \"($root) >&2; exit 1; }
+d=$\(nice -n 10 ionice -c3 (do $find d $dir_mode))
+f=$\(nice -n 10 ionice -c3 (do $find f $file_mode))
+o=$\(find ($root) ! -user duck | wc -l)
+echo \"directories ($dir_mode): $d\"
+echo \"files ($file_mode): $f\"
+[ \"$o\" = 0 ] || echo \"skipped $o not owned by duck \(fix as root: find \"($root)\" ! -user duck)\""
+  print $"(if $dry_run { 'Would change' } else { 'Changed' }) under /volume1/($rel):"
+  try {
+    nas-ssh $script
+  } catch { |err|
+    error make {msg: $"fix-perms failed on the NAS: ($err.msg)"}
+  }
+}
+
 # Show archive jobs on the NAS, the drive's free space and the end of ARCHIVE.log
 export def "nur nas archive-status" []: nothing -> nothing {
   nas-ssh "drive=$(findmnt -rn -S LABEL=RECOVERY_BACKUP -o TARGET)
