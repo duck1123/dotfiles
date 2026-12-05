@@ -2645,6 +2645,51 @@ echo '== drive'; df -h \"$drive\" | tail -n 1
 echo '== ARCHIVE.log'; tail -n 15 \"$drive/ARCHIVE.log\" 2>/dev/null || echo '(empty)'"
 }
 
+# Convert frame-sequential 3D video (FS3D: left and right eyes on alternating
+# frames, e.g. BD3D2MK3D output) to side-by-side, which VR players understand.
+# The source's frame-packing SEI makes ffmpeg's filters fail with "File exists",
+# so the video is first copied to a raw .h264 without SEI NAL units (type 6),
+# then encoded on the GPU with hevc_vaapi. Audio and subtitles are copied.
+export def "nur media fs3d-to-sbs" [
+  input: path         # Frame-sequential .mkv
+  --output (-o): path # Default: next to the input, as <name>.SBS.mkv
+  --swap              # Right eye comes first (use if depth looks inside out)
+  --half              # Half side-by-side (1920 wide) instead of full (3840)
+  --qp: int = 20      # Constant QP for hevc_vaapi; lower is better and bigger
+  --device: string = "/dev/dri/renderD128"
+]: nothing -> nothing {
+  let input = ($input | path expand)
+  if not ($input | path exists) { error make {msg: $"No such file: ($input)"} }
+  let output = if $output == null {
+    let p = ($input | path parse)
+    $p | update stem $"($p.stem).SBS" | update extension "mkv" | path join
+  } else { $output | path expand }
+  if $output == $input { error make {msg: "Output would overwrite the input"} }
+
+  let rate = (^nix shell nixpkgs#ffmpeg -c ffprobe -v error -select_streams v:0
+    -show_entries stream=r_frame_rate -of default=nw=1:nk=1 $input | lines | first | str trim)
+  let layout = if $half { "sbs2l" } else { "sbsl" }
+  let in_order = if $swap { "ar" } else { "al" }
+  let tmp = (^mktemp -t --suffix .h264 fs3d-XXXXXX | str trim)
+  print $"($input | path basename): ($rate) fps frame-sequential -> ($layout)"
+  try {
+    (^nix shell nixpkgs#ffmpeg -c ffmpeg -hide_banner -v error -y -i $input
+      -map 0:v:0 -c copy -bsf:v filter_units=remove_types=6 $tmp)
+    (^nix shell nixpkgs#ffmpeg -c ffmpeg -hide_banner -y -vaapi_device $device
+      -r $rate -i $tmp -i $input
+      -map 0:v -map 1:a? -map 1:s?
+      -vf $"stereo3d=($in_order):($layout),format=nv12,hwupload"
+      -c:v hevc_vaapi -rc_mode CQP -qp $qp
+      -c:a copy -c:s copy -metadata:s:v:0 $"stereo_mode=left_right"
+      $output)
+  } catch { |err|
+    rm -f $tmp
+    error make {msg: $"fs3d-to-sbs failed: ($err.msg)"}
+  }
+  rm -f $tmp
+  print $"Wrote ($output)"
+}
+
 # Register git hooks for this repo (no .githooks/ committed yet -- fleetops'
 # own pre-commit hook auto-ran a full k8s switch+push on every commit, which
 # doesn't fit dotfiles' separate manifests-repo workflow; add hooks here

@@ -199,6 +199,12 @@ Copies folders from the NAS's `/volume1` onto the RECOVERY_BACKUP USB drive atta
 | `nur watch-pods` / `nur watch-namespaces` | `watch kubectl get ...` across all namespaces. |
 | `nur k3s wipe` | `sudo rm -rf` this node's `/etc/rancher/k3s` and `/var/lib/rancher/k3s`. **Destroys local k3s state.** |
 
+## Media
+
+| Command | What it does |
+|---|---|
+| `nur media fs3d-to-sbs <file> [-o out.mkv] [--swap] [--half] [--qp 20] [--device /dev/dri/renderD128]` | Convert frame-sequential 3D (FS3D, alternating left/right frames at 48 fps) to full side-by-side at 24 fps (3840×1080, or 1920×1080 with `--half`) for VR players such as the Steam Frame's. Encodes with `hevc_vaapi` on the GPU; copies audio and subtitles; tags the output `stereo_mode=left_right`. Writes `<name>.SBS.mkv` next to the input by default. `--swap` if depth looks inside out. |
+
 ## Dashboard UI and inbox app
 
 `resources/apps/dashboard-ui/` holds shared React components with a Storybook, deployed by `nur switch k8s` as the `storybook` app. The `ui` tasks install `node_modules` on first use.
