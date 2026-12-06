@@ -13,8 +13,10 @@
     # Second export, mounted at /books/Audiobooks -- same NAS folder
     # audiobookshelf already points at.
     nfs.audiobooksPath = "${config.devDefaults.nasBase}/Audiobooks";
-    # qBittorrent's downloads share, at the same /downloads path it reports,
-    # so book requests can import finished downloads.
+    # Shared downloads folder, mounted at /downloads so book requests can
+    # import finished downloads. Path mappings (set in BookOrbit's UI, per
+    # download client): qBittorrent /downloads -> /downloads, SABnzbd
+    # /config/Downloads -> /downloads.
     nfs.downloadsPath = "${config.devDefaults.nasBase}/Downloads";
 
     jwtSecret = (secrets.bookorbit or { }).jwtSecret or "";

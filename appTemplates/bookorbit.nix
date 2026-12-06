@@ -99,10 +99,12 @@ rec {
 
     nfs.downloadsPath = mkOption {
       description = mdDoc ''
-        NFS export path for the download client's folder, mounted at /downloads so
-        book requests can import finished downloads. qBittorrent reports the same
-        /downloads paths, so the Requests path mapping is /downloads -> /downloads.
-        Leave empty to skip.
+        NFS export path for the download clients' folder, mounted at /downloads so
+        book requests can import finished downloads. Each download client in
+        BookOrbit needs a path mapping from the path it reports to /downloads:
+        qBittorrent reports /downloads (mapping /downloads -> /downloads), and
+        SABnzbd mounts the same folder at /config/Downloads (mapping
+        /config/Downloads -> /downloads). Leave empty to skip.
       '';
       type = types.str;
       default = "";
