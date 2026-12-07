@@ -37,7 +37,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "triliumnext/trilium:v0.107.0";
+      default = "triliumnext/trilium:v0.108.0";
     };
 
     service.port = mkOption {
