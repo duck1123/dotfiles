@@ -4,6 +4,10 @@ let carapace_completer = {|spans|
     | if ($in | default [] | where value == $"($spans | last)ERR" | is-empty) { $in } else { null }
 }
 
+let nh_completer = {|spans|
+  COMPLETE=nu ^nh -- ...($spans | skip 1) | from json
+}
+
 let fish_completer = {|spans|
   fish --private -i --command $'complete --do-complete "($spans | str join " ")"'
     | from tsv --flexible --noheaders --no-infer
@@ -39,6 +43,7 @@ let external_completer = {|place|
       k3d => $fish_completer
       keepassxc-cli => $fish_completer
       # mc => $fish_completer
+      nh => $nh_completer
       nix => $fish_completer
       nu => $fish_completer
       playerctl => $fish_completer
