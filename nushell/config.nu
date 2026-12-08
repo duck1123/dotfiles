@@ -12,7 +12,7 @@ let fish_completer = {|spans|
   fish --private -i --command $'complete --do-complete "($spans | str join " ")"'
     | from tsv --flexible --noheaders --no-infer
     | rename value description
-    | update cells --columns ["value"] { ansi strip }
+    | update cells { ansi strip } "value"
 }
 
 # This completer will use carapace by default

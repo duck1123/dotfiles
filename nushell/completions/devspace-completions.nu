@@ -111,7 +111,7 @@ export def "ds list contexts" []: nothing -> table<name: string, active: bool> {
     | drop 1
     | each { (split column '|').0 | each { str trim } }
     | rename name active
-    | update cells -c ["active"] {|value| $value == 'true'}
+    | update cells {|value| $value == 'true'} "active"
 }
 
 export def "ds list deployments" []: nothing -> table<name: string, type: string, deploy: string, status: string> {
