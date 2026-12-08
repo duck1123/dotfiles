@@ -4,7 +4,7 @@
 
   features = {
     common.enable = true;
-    crystal-forge.enable = true;
+    crystal-forge.enable = false;
     dbt.enable = true;
     developer.enable = true;
     emacs.enable = true;
