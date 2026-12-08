@@ -181,6 +181,57 @@ let
       '';
     };
 
+  # Doccupine (https://doccupine.com): turns a folder of MDX into a Next.js
+  # docs site. Not in nixpkgs. At runtime it scaffolds a Next.js app and
+  # installs that app's dependencies with pnpm, so node and pnpm are put on
+  # its PATH. Used by `features.documentation` and `nur site`. x86_64-only:
+  # pnpm fetches only the build platform's native deps (sharp, next-swc), so
+  # the pnpmDeps hash is per-platform.
+  doccupine = pkgs.stdenv.mkDerivation (finalAttrs: {
+    pname = "doccupine";
+    version = "0.1.6";
+    src = pkgs.fetchFromGitHub {
+      owner = "doccupine";
+      repo = "cli";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-RTw7z+oqjUbVbwdZCnCD9WKB2GRfpSH4W6uC9E7RHDg=";
+    };
+    pnpmDeps = pkgs.fetchPnpmDeps {
+      inherit (finalAttrs) pname version src;
+      pnpm = pkgs.pnpm_12;
+      fetcherVersion = 5;
+      hash = "sha256-bWyNiOxaHuLrEddwumHv3VGu6lTaF+faJGd7N6aop5A=";
+    };
+    nativeBuildInputs = [
+      pkgs.makeWrapper
+      pkgs.nodejs_24
+      pkgs.pnpm_12
+      pkgs.pnpmConfigHook
+    ];
+    buildPhase = ''
+      runHook preBuild
+      pnpm exec tsc
+      runHook postBuild
+    '';
+    installPhase = ''
+      runHook preInstall
+      pnpm prune --prod --ignore-scripts
+      mkdir -p $out/lib/doccupine $out/bin
+      cp -r package.json dist node_modules $out/lib/doccupine/
+      makeWrapper ${pkgs.lib.getExe pkgs.nodejs_24} $out/bin/doccupine \
+        --add-flags $out/lib/doccupine/dist/index.js \
+        --prefix PATH : ${
+          pkgs.lib.makeBinPath [
+            pkgs.nodejs_24
+            pkgs.pnpm_12
+          ]
+        } \
+        --set-default NEXT_TELEMETRY_DISABLED 1
+      runHook postInstall
+    '';
+    meta.mainProgram = "doccupine";
+  });
+
 in
 {
   perSystem =
@@ -195,6 +246,7 @@ in
             inherit
               caldera-amp
               caldera-music
+              doccupine
               ngit
               niri
               soap-cli

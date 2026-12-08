@@ -268,6 +268,172 @@ export def "nur docs" [--print]: nothing -> nothing {
   if $print { print $url } else { ^xdg-open $url }
 }
 
+# --- Doccupine site (site/) ---------------------------------------------------
+# The repo's Markdown docs stay the source of truth. `site-stage` copies them
+# into site/docs/ as MDX (which is all Doccupine reads), and Doccupine
+# generates a Next.js app in site/nextjs-app/. Both are gitignored.
+
+const SITE_DIR = "site"
+const SITE_REPO_URL = "https://github.com/duck1123/dotfiles/blob/master"
+
+# Source docs and where each lands: {src, slug, category, categoryOrder, order}
+def site-pages []: nothing -> table {
+  let docs_order = [setup architecture nur_commands secrets nas]
+  let k8s_order = [architecture deployment-workflow bootstrap]
+  let rank = {|order: list<string>, name: string|
+    let i = ($order | enumerate | where item == $name | get index? | get 0?)
+    if $i == null { 100 } else { $i }
+  }
+  [{src: "README.md", slug: "index", category: "Overview", categoryOrder: 0, order: 0}]
+  | append (glob docs/*.md | sort | each {|p|
+      let name = ($p | path parse | get stem)
+      {src: ($p | path relative-to $env.PWD), slug: $name, category: "Dotfiles", categoryOrder: 1, order: (do $rank $docs_order $name)}
+    })
+  | append (glob modules/kubernetes/docs/*.md | sort | each {|p|
+      let name = ($p | path parse | get stem)
+      {src: ($p | path relative-to $env.PWD), slug: $"kubernetes-($name)", category: "Kubernetes", categoryOrder: 2, order: (do $rank $k8s_order $name)}
+    })
+}
+
+# Route for a staged page ("index" is the site root)
+def site-route [slug: string]: nothing -> string {
+  if $slug == "index" { "/" } else { $"/($slug)" }
+}
+
+# Rewrite a Markdown link target from `src`: links to other staged docs become
+# site routes, other repo paths become GitHub links, URLs/anchors are kept.
+def site-link [target: string, src: string, routes: record]: nothing -> string {
+  if ($target =~ '^([a-z][a-z0-9+.-]*:|#|/)') { return $target }
+  let parts = ($target | split row '#')
+  let path = ([($src | path dirname) ($parts | first)] | path join | path expand --no-symlink | path relative-to $env.PWD)
+  let frag = if ($parts | length) > 1 { $"#($parts | skip 1 | str join '#')" } else { "" }
+  let route = ($routes | get -o $path)
+  if $route != null { $"($route)($frag)" } else { $"($SITE_REPO_URL)/($path)($frag)" }
+}
+
+# Make one prose line (outside code fences) safe for MDX: escape `<`/`{` and
+# rewrite links, leaving inline code spans alone.
+def site-mdx-line [line: string, src: string, routes: record]: nothing -> string {
+  $line
+  | str replace --all --regex '<(https?://[^>\s]+)>' '[$1]($1)'
+  | split row '`'
+  | enumerate
+  | each {|seg|
+      if ($seg.index mod 2) == 1 { $seg.item } else {
+        $seg.item
+        | str replace --all '{' '\{'
+        | str replace --all '}' '\}'
+        | str replace --all '<' '&lt;'
+        | str replace --all --regex '\]\(([^)\s]+)\)' "](\u{1}$1\u{1})"
+        | split row "\u{1}"
+        | enumerate
+        | each {|p| if ($p.index mod 2) == 1 { site-link $p.item $src $routes } else { $p.item } }
+        | str join
+      }
+    }
+  | str join '`'
+}
+
+# Convert one Markdown doc to MDX with Doccupine frontmatter
+def site-mdx [page: record, routes: record]: nothing -> string {
+  let lines = (open --raw $page.src | lines)
+  let h1 = ($lines | enumerate | where {|l| $l.item starts-with '# ' } | get 0?)
+  let title = if $h1 == null { $page.slug } else { $h1.item | str substring 2.. | str trim }
+  mut out: list<string> = []
+  mut fence = ""  # the open fence's marker, "" outside a code block
+  for l in ($lines | enumerate) {
+    if $h1 != null and $l.index == $h1.index { continue }
+    let line = $l.item
+    let marker = ($line | parse --regex '^\s*(?<m>```+|~~~+)' | get m? | get 0? | default "")
+    if $fence == "" and $marker != "" {
+      $fence = $marker
+      $out ++= [$line]
+    } else if $fence != "" {
+      if $marker != "" and ($marker starts-with $fence) and ($line | str trim) == $marker { $fence = "" }
+      $out ++= [$line]
+    } else if ($line | str trim) =~ '^<!--.*-->$' {
+      continue
+    } else {
+      $out ++= [(site-mdx-line $line $page.src $routes)]
+    }
+  }
+  let fm = [
+    "---"
+    $"title: ($title | to json)"
+    $"category: ($page.category | to json)"
+    $"categoryOrder: ($page.categoryOrder)"
+    $"order: ($page.order)"
+    "---"
+    ""
+  ]
+  ($fm | append ($out | skip while {|l| ($l | str trim) == "" }) | str join "\n") + "\n"
+}
+
+# Write the MDX copies into site/docs/, touching only files that changed and
+# removing ones whose source is gone (so Doccupine's watcher sees real edits).
+def site-stage []: nothing -> nothing {
+  let pages = (site-pages)
+  let routes = ($pages | reduce --fold {} {|p, acc| $acc | insert $p.src (site-route $p.slug) })
+  let dir = ($SITE_DIR | path join docs)
+  mkdir $dir
+  let wanted = ($pages | each {|p|
+    let dest = ($dir | path join $"($p.slug).mdx")
+    let content = (site-mdx $p $routes)
+    if not ($dest | path exists) or (open --raw $dest) != $content { $content | save --force $dest }
+    $dest | path expand
+  })
+  glob ($dir | path join '*.mdx') | where {|f| $f not-in $wanted } | each {|f| rm $f } | ignore
+}
+
+# The doccupine CLI: from PATH (features.documentation), else the flake's
+def --wrapped site-doccupine [...args: string] {
+  if (which doccupine | is-not-empty) {
+    ^doccupine ...$args
+  } else {
+    ^nix run $"(pwd)#doccupine" -- ...$args
+  }
+}
+
+# Live preview of the Doccupine site at http://localhost:3000 (the port is in
+# site/doccupine.json; Doccupine picks the next free one if it's taken).
+# Re-stages the Markdown docs whenever one changes.
+export def "nur site" []: nothing -> nothing {
+  site-stage
+  let root = (pwd)
+  let watchers = [docs modules/kubernetes/docs] | each {|d|
+    job spawn {
+      cd $root
+      watch $d --glob '*.md' --quiet {|| try { site-stage } catch {|e| print -e $"site-stage: ($e.msg)" } }
+    }
+  }
+  try {
+    cd $SITE_DIR
+    site-doccupine watch
+  }
+  $watchers | each {|id| job kill $id } | ignore
+}
+
+# Stage the docs and generate site/nextjs-app/ (no dependency install/build).
+# --production also installs its dependencies and runs `next build`.
+export def "nur site build" [--production]: nothing -> nothing {
+  site-stage
+  let root = (pwd)
+  cd $SITE_DIR
+  site-doccupine build
+  if $production {
+    # node and pnpm from the flake's nixpkgs, the same ones doccupine uses
+    let pnpm = [shell --inputs-from $root nixpkgs#nodejs_24 nixpkgs#pnpm_12 --command pnpm]
+    cd nextjs-app
+    ^nix ...$pnpm install
+    ^nix ...$pnpm run build
+  }
+}
+
+# Only write the MDX copies into site/docs/
+export def "nur site stage" []: nothing -> nothing {
+  site-stage
+}
+
 # Format all .nix files using nixfmt
 export def "nur format" []: nothing -> nothing {
   ^find . -name '*.nix' -exec nixfmt '{}' + # nu-lint-ignore: unhandled_external_error

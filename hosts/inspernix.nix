@@ -33,6 +33,7 @@ in
     common.enable = true;
     crystal-forge.enable = true;
     docker.enable = false;
+    documentation.enable = true;
     emacs.enable = true;
     firefox.enable = true;
     font.enable = true;

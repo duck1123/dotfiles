@@ -25,3 +25,7 @@ kubernetes/manifests/
 secrets/k8s.yaml
 .claude/settings.local.json
 nixos.wsl
+
+# Doccupine site: MDX staged from the Markdown docs, and the generated Next.js app (`nur site`)
+/site/docs/
+/site/nextjs-app/

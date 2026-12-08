@@ -1,0 +1,4 @@
+{
+  "name": "Dotfiles",
+  "description": "Duck's Nix flake: NixOS hosts, home-manager configs and the k3s cluster."
+}

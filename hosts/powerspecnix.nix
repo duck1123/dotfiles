@@ -46,6 +46,7 @@ in
     dbt.enable = false;
     developer.enable = true;
     docker.enable = false;
+    documentation.enable = true;
     emacs.enable = true;
     email.enable = true;
     flipper.enable = false;

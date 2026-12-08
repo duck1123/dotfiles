@@ -1,0 +1,6 @@
+{
+  "watchDir": "docs",
+  "outputDir": "nextjs-app",
+  "port": "3000",
+  "packageManager": "pnpm"
+}

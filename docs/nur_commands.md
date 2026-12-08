@@ -75,6 +75,9 @@ nur switch k8s --no-review     # same without the review/confirmation
 | `nur lint` / `nur lint nix` | `statix check .` |
 | `nur lint nushell` | `nu-lint`, failing on warnings as well as errors. Not part of `nur lint`/`nur ci` yet because of existing warnings in `scripts/nur.nu`. |
 | `nur docs [--print]` | Build `.#docs`, the option reference (`host.*` including every feature, plus other repo-declared NixOS and home-manager options), and open it with `xdg-open`. `--print` only prints the `file://` URL. Built by `modules/flake/docs.nix` from inspernix's evaluation (a host with a standalone home), with `nixosOptionsDoc` and mdBook. |
+| `nur site` | Live preview of the repo's docs as a [Doccupine](https://doccupine.com) site at `http://localhost:3000` (port in `site/doccupine.json`). The Markdown in `README.md`, `docs/` and `modules/kubernetes/docs/` stays the source: it's copied into `site/docs/` as MDX (frontmatter added, `{`/`<` escaped outside code, links to other docs turned into site routes and other repo links into GitHub links), and edits to `docs/` or `modules/kubernetes/docs/` are re-copied while it runs (`README.md` isn't watched). Doccupine generates the Next.js app in `site/nextjs-app/`. Both dirs are gitignored. Uses `doccupine` from PATH (`features.documentation`), else `nix run .#doccupine`. |
+| `nur site build [--production]` | Copy the docs and generate `site/nextjs-app/` once. `--production` also installs its dependencies and runs `next build` with the flake's node and pnpm. |
+| `nur site stage` | Only copy the docs into `site/docs/` as MDX |
 
 Flake inputs are updated with plain `nix flake update`; there's no task for it.
 
