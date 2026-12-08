@@ -45,7 +45,7 @@ in
     };
     dbt.enable = false;
     developer.enable = true;
-    docker.enable = false;
+    docker.enable = true;
     documentation.enable = true;
     emacs.enable = true;
     email.enable = true;
