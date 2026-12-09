@@ -1,7 +1,7 @@
 {
-  features = [ 
+  features = [
     "dms"
-    # "wayle" 
+    # "wayle"
   ];
   desktopNames = [ "niri" ];
 
