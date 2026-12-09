@@ -103,6 +103,10 @@
           sh = inLastDir "htop";
         }
         {
+          key = "Mod+J";
+          sh = "jake";
+        }
+        {
           key = "Mod+K";
           sh = inLastDir "k9s";
         }
