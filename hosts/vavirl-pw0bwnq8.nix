@@ -42,6 +42,13 @@
         homeDirectory = "/home/${username}";
         sessionPath = [ "$HOME/.local/bin" ];
 
+        # This is stock Ubuntu WSL (the nixos.enable/wsl module below never
+        # successfully activated here, so it isn't live). WSLg's Wayland
+        # socket isn't at the usual $XDG_RUNTIME_DIR/wayland-0; point
+        # WAYLAND_DISPLAY at it directly (a value containing '/' bypasses
+        # XDG_RUNTIME_DIR), so GUI apps like jake can find the compositor.
+        sessionVariables.WAYLAND_DISPLAY = "/mnt/wslg/runtime-dir/wayland-0";
+
         packages = with pkgs; [
           # bat
           # direnv
