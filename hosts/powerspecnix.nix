@@ -23,7 +23,7 @@ in
     backups.enable = false;
     bitcoin.enable = false;
     bluetooth.enable = true;
-    clojure.enable = false;
+    clojure.enable = true;
     common.enable = true;
     chat.enable = false;
 
