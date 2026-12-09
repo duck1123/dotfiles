@@ -91,6 +91,36 @@ let
     meta.mainProgram = "caldera-music";
   };
 
+  # jake (https://github.com/fdncred/jake): a graphical Nushell REPL on GPUI.
+  # Not in nixpkgs, and it builds against Nushell's main branch, so use the
+  # release binary. GPUI dlopens Vulkan, Wayland and EGL, hence
+  # runtimeDependencies. It writes its own .desktop entry on first launch.
+  jake = pkgs.stdenv.mkDerivation (finalAttrs: {
+    pname = "jake";
+    version = "0.2.1";
+    src = pkgs.fetchurl {
+      url = "https://github.com/fdncred/jake/releases/download/v${finalAttrs.version}/jake-x86_64-unknown-linux-gnu.tar.xz";
+      hash = "sha256-OPsIMlHzu9GvIhdCjKdXfPNzfuio+WCkVOZlRZ6LLxM=";
+    };
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = with pkgs; [
+      libxcb
+      libxkbcommon
+      stdenv.cc.cc.lib
+      zlib
+    ];
+    runtimeDependencies = with pkgs; [
+      libGL
+      vulkan-loader
+      wayland
+    ];
+    dontBuild = true;
+    installPhase = ''
+      install -Dm755 jake $out/bin/jake
+    '';
+    meta.mainProgram = "jake";
+  });
+
   soap-cli = pkgs.stdenv.mkDerivation {
     pname = "soap-cli";
     version = "1.3";
@@ -247,6 +277,7 @@ in
               caldera-amp
               caldera-music
               doccupine
+              jake
               ngit
               niri
               soap-cli

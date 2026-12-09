@@ -3,6 +3,7 @@
     {
       config,
       inputs,
+      lib,
       pkgs,
       ...
     }:
@@ -17,28 +18,34 @@
           "nushell/modules".source = ../nushell/modules;
         };
 
-        packages = with pkgs; [
-          carapace
-          fish
-          jc
-          nushell
-          nu-lint
-          nu_scripts
-          nufmt
-          # nushellPlugins.highlight
-          nushellPlugins.formats
-          # nushellPlugins.polars: broken upstream, vendored ethnum 1.5.2 crate
-          # fails to compile under the current rustc (unsafe transmute size mismatch)
-          # nushellPlugins.polars
-          nushellPlugins.gstat
-          # nushellPlugins.units
-          nushellPlugins.query
-          # nushellPlugins.dbus
-          nushellPlugins.skim
-          # nushellPlugins.net
-          inputs.nur-taskrunner.packages.${pkgs.stdenv.hostPlatform.system}.default
-          inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pnu
-        ];
+        packages =
+          with pkgs;
+          [
+            carapace
+            fish
+            jc
+            nushell
+            nu-lint
+            nu_scripts
+            nufmt
+            # nushellPlugins.highlight
+            nushellPlugins.formats
+            # nushellPlugins.polars: broken upstream, vendored ethnum 1.5.2 crate
+            # fails to compile under the current rustc (unsafe transmute size mismatch)
+            # nushellPlugins.polars
+            nushellPlugins.gstat
+            # nushellPlugins.units
+            nushellPlugins.query
+            # nushellPlugins.dbus
+            nushellPlugins.skim
+            # nushellPlugins.net
+            inputs.nur-taskrunner.packages.${pkgs.stdenv.hostPlatform.system}.default
+            inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pnu
+          ]
+          # Graphical Nushell REPL; only packaged for x86_64 (see packages.nix).
+          ++
+            lib.optional pkgs.stdenv.hostPlatform.isx86_64
+              inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jake;
 
       };
 
