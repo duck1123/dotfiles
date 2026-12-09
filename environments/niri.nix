@@ -1,5 +1,8 @@
 {
-  features = [ "wayle" ];
+  features = [ 
+    "dms"
+    # "wayle" 
+  ];
   desktopNames = [ "niri" ];
 
   nixos =

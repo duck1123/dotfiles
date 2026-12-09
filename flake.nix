@@ -32,6 +32,12 @@
     # own lock is the combination upstream tests.
     crystal-forge.url = "gitlab:crystal-forge/crystal-forge/dev";
 
+    # Dux Modular Shell (DMS), the Quickshell bar/shell behind features/dms.nix.
+    dms = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:duxlabs-dev/dux-shell/stable";
+    };
+
     flake-compat.url = "github:edolstra/flake-compat";
 
     flake-parts = {

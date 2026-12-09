@@ -16,6 +16,8 @@ _: {
           homeManager.host-info
           homeManager.emacs-parts
           generic.options
+          # Options only; features/dms.nix turns it on.
+          inputs.dms.homeModules.dank-material-shell
           # Options only; features/polaris.nix turns it on.
           inputs.polaris.homeModules.polaris
           inputs.stylix.homeModules.stylix
