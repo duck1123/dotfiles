@@ -36,6 +36,7 @@
           comigo
           cozy
           ffmpeg
+          jellyfin-desktop
           mpv
           playerctl
           plex
@@ -98,6 +99,15 @@
       users.users.${username}.linger = true;
 
       services.plex = {
+        enable = true;
+        group = primaryGroup;
+        openFirewall = true;
+        user = username;
+      };
+
+      # Runs as the same user as Plex so it can read the same libraries.
+      # openFirewall opens 8096/8920 TCP and 1900/7359 UDP (DLNA, discovery).
+      services.jellyfin = {
         enable = true;
         group = primaryGroup;
         openFirewall = true;

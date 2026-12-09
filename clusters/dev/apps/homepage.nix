@@ -31,6 +31,14 @@
             key = "{{HOMEPAGE_VAR_PLEX_API_KEY}}";
           };
         };
+
+        # Jellyfin sits next to Plex on edgenix (`services.jellyfin`, same
+        # feature). No widget yet: it needs an API key in secrets first.
+        jellyfin = {
+          href = "http://192.168.0.22:8096";
+          ping = "192.168.0.22";
+          siteMonitor = "http://192.168.0.22:8096";
+        };
       };
 
       Automation = {
