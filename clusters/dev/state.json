@@ -72,7 +72,7 @@
     "enable": false
   },
   "gramps-web": {
-    "enable": false,
+    "enable": true,
     "pins": {
       "cache": "pvc-49f888aa-c2b9-4a5a-9b6f-ee96c10f8e6a",
       "db": "pvc-c70d1079-d1bb-4af0-9993-dab06212b2ae",
