@@ -10,7 +10,7 @@ let nh_completer = {|spans|
 
 let fish_completer = {|spans|
   fish --private -i --command $'complete --do-complete "($spans | str join " ")"'
-    | from tsv --flexible --noheaders --no-infer
+    | from tsv --flexible --noheaders
     | rename value description
     | update cells { ansi strip } "value"
 }
