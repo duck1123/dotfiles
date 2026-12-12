@@ -11,10 +11,13 @@
 
   nixos =
     { config, ... }:
+    let
+      inherit (config.host.identity) username;
+    in
     {
       users = {
-        extraGroups.vboxusers.members = [ config.host.identity.username ];
-        users.${config.host.identity.username}.extraGroups = [ "libvirtd" ];
+        extraGroups.vboxusers.members = [ username ];
+        users.${username}.extraGroups = [ "libvirtd" ];
       };
 
       virtualisation.virtualbox.host = {
