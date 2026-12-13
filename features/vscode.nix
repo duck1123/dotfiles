@@ -24,12 +24,15 @@
         "[nix]"."editor.defaultFormatter" = "brettm12345.nixfmt-vscode";
         "[nushell]"."outline.showVariables" = false;
         "calva.paredit.defaultKeyMap" = "original";
+        "chat.mcp.gallery.enabled" = true;
         "claudeCode.preferredLocation" = "panel";
         "diffEditor.hideUnchangedRegions.enabled" = true;
+        "diffEditor.ignoreTrimWhitespace" = false;
         "direnv.restart.automatic" = true;
         "editor.renderWhitespace" = "trailing";
         "editor.tabSize" = 2;
         "files.autoSave" = "onFocusChange";
+        "git.autofetch" = true;
         "git.confirmSync" = false;
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
@@ -37,7 +40,7 @@
         "telemetry.feedback.enabled" = false;
         "telemetry.telemetryLevel" = "off";
         "trilium.serverUrl" = "https://trilium.home.kronkltd.net";
-        vs-kubernetes."vs-kubernetes.crd-code-completion" = "enabled";
+        vs-kubernetes."vs-kubernetes.crd-code-completion" = "disabled";
       };
 
       managed = pkgs.writeText "vscode-settings.json" (
