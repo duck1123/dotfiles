@@ -1,0 +1,332 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Troubleshooting Playbook - Dotfiles</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../../searchindex-f398b6a7.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../../toc-35abb00c.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Dotfiles</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/duck1123/dotfiles" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="troubleshooting-playbook"><a class="header" href="#troubleshooting-playbook">Troubleshooting Playbook</a></h1>
+<p>Incident-derived debugging notes for failure modes that have recurred, or are distinctive enough to be worth recognizing quickly next time. All node names (<code>nixmini</code>, <code>nasnix</code>, <code>edgenix</code>, <code>inspernix</code>, <code>powerspecnix</code>) refer to the cluster’s physical hosts.</p>
+<p>See <a href="deployment-workflow.html">deployment-workflow.md</a> first if any fix below involves scaling or pausing an app — <code>kubectl scale</code> directly gets reverted by ArgoCD’s <code>selfHeal</code>.</p>
+<h2 id="longhorn-scsi-medium-error--sqlite_corrupt--mke2fs-io-failure--usually-not-real-corruption"><a class="header" href="#longhorn-scsi-medium-error--sqlite_corrupt--mke2fs-io-failure--usually-not-real-corruption">Longhorn: SCSI Medium Error / <code>SQLITE_CORRUPT</code> / <code>mke2fs</code> I/O failure — usually not real corruption</a></h2>
+<p><strong>Symptom:</strong> A pod using a single-replica (<code>numberOfReplicas: 1</code>) Longhorn volume gets stuck in a mount-retry loop. Host <code>dmesg</code>/<code>journalctl</code> on the node backing the volume shows repeated <code>critical medium error</code> / <code>Sense Key: Medium Error / Unrecovered read error</code> at specific fixed sectors on the underlying <code>/dev/sdX</code>. The app itself reports corruption (<code>SQLITE_CORRUPT: database disk image is malformed</code>, <code>mke2fs: Input/output error</code>). Longhorn’s own volume CR may still report <code>robustness: healthy</code> throughout — the corruption is invisible at the Longhorn CR level, only visible in host kernel logs.</p>
+<p>This has happened at least twice (<code>stashapp-config</code>, then <code>tdarr-tdarr-config</code>, both on <code>nixmini</code>/<code>/dev/sdb</code>) with identical symptoms and an identical fix, so treat it as a recurring class of issue on this cluster rather than a one-off.</p>
+<p><strong>Do not</strong> let the CSI mount-retry loop keep running while you investigate — each retry’s partial <code>mke2fs</code> attempt actively overwrites more blocks, turning a false alarm into real data loss.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Stop the retry loop via the Nix-source scale-to-0 method (see <a href="deployment-workflow.html">deployment-workflow.md</a> — not raw <code>kubectl scale</code>).</li>
+<li>Once the pod/VolumeAttachment is gone, the volume auto-detaches (<code>status.state: detached</code>).</li>
+<li>Reattach manually for inspection, <em>without</em> a consuming pod, using Longhorn’s attachment-ticket mechanism (patching <code>spec.nodeID</code> directly on <code>volumes.longhorn.io</code> gets silently reverted — Longhorn now brokers attach/detach exclusively through <code>volumeattachments.longhorn.io</code> tickets):
+<pre><code class="language-sh">kubectl patch volumeattachments.longhorn.io -n longhorn-system &lt;volname&gt; --type=merge \
+  -p '{"spec":{"attachmentTickets":{"recovery-inspect":{"id":"recovery-inspect","type":"longhorn-api","nodeID":"&lt;node&gt;","parameters":{"disableFrontend":"false"}}}}}'
+</code></pre>
+Release it afterward by merge-patching that specific key to <code>null</code> (an empty-object patch is a no-op under RFC 7386 semantics and won’t clear existing keys):
+<pre><code class="language-sh">kubectl patch volumeattachments.longhorn.io -n longhorn-system &lt;volname&gt; --type=merge \
+  -p '{"spec":{"attachmentTickets":{"recovery-inspect":null}}}'
+</code></pre>
+</li>
+<li>Get a raw, privileged shell on the node backing the volume: <code>kubectl debug node/&lt;node&gt; --profile=sysadmin -- sleep 3600</code> — use <code>--profile=sysadmin</code>, <em>not</em> the default profile (the default isn’t privileged enough for raw block device access and fails with <code>Operation not permitted</code> even as uid 0). Host binaries aren’t on <code>PATH</code> under <code>chroot /host</code>; find them via <code>find /nix/store -maxdepth 1 -iname '*e2fsprogs*'</code> or under <code>/run/current-system/sw/bin/</code>.</li>
+<li><code>e2fsck -fn /dev/longhorn/&lt;volname&gt;</code> (forced, <strong>read-only</strong> — no writes) first. A clean pass through all 5 phases (maybe with a trivial free-block/inode count mismatch, normal after an unclean shutdown) confirms it’s not real corruption.</li>
+<li>Only then <code>e2fsck -fy</code> to fix safely, mount read-only, and spot-check (<code>ls</code>/<code>du</code>, or <code>sqlite3 &lt;db&gt; "PRAGMA integrity_check;"</code> for a sqlite-backed app) before trusting it.</li>
+<li>Release the ticket, scale back up via the Nix-source route, hard-refresh the Application for immediate sync.</li>
+</ol>
+<p><strong>Why:</strong> Best working theory — some transient event (observed once following a stuck Longhorn live engine-image upgrade retry storm, see below; the second occurrence had no known trigger) leaves the SCSI target / Longhorn engine-replica session state inconsistent, causing spurious Medium Errors for specific LBAs without actual on-disk damage. A full detach (tears down the iSCSI session and engine/replica processes) + fresh attach rebuilds that state from scratch.</p>
+<p>If this recurs a third time, it’s worth investigating <code>/dev/sdb</code>/iSCSI on <code>nixmini</code> directly rather than treating each occurrence as isolated.</p>
+<h2 id="sqlite-disk-io-error-error-10-on-startup-check-for-a-full-volume-first"><a class="header" href="#sqlite-disk-io-error-error-10-on-startup-check-for-a-full-volume-first">SQLite <code>disk I/O error</code> (error 10) on startup: check for a full volume first</a></h2>
+<p><strong>Symptom:</strong> A SQLite-backed app crash-loops with <code>SQLite Error 10: 'disk I/O error'</code> while it opens its database. Longhorn reports the volume <code>healthy</code> and dmesg shows no I/O errors for its device. (dmesg can show errors for <em>other</em> Longhorn devices; match the major:minor of <code>/dev/longhorn/&lt;pv&gt;</code> before blaming them.)</p>
+<p><strong>Cause:</strong> The filesystem is full. SQLite can’t grow <code>-shm</code>/<code>-wal</code> and reports it as an I/O error, not <code>SQLITE_FULL</code>. On slskd (2026-10-20) a <code>:latest</code> image bump ran a migration that first copied <code>search.db</code> (17G of search history with no retention set) into <code>data/backups/</code> on the same 40G volume. The copy filled the disk, and each restart left another 0-byte <code>*.pre-migration-backup.*.db</code>. The same thing had already happened on 2026-09-01.</p>
+<p><strong>Diagnose:</strong> while the pod crash-loops its PVC stays mounted, so use <code>kubectl debug node/&lt;node&gt; --profile=sysadmin --image=busybox</code> and <code>df</code>/<code>du</code> the mount under <code>/var/lib/kubelet/pods/&lt;pod-uid&gt;/volumes/kubernetes.io~csi/&lt;pv-name&gt;/mount</code> (see <em>Working on a node</em> below; for pinned volumes the directory is named after the PV, e.g. <code>slskd-slskd-config-pv</code>).</p>
+<p><strong>Fix:</strong> free space (partial migration backups, history databases) or grow the volume via the template’s <code>volumes.&lt;name&gt;.size</code>. Then cap whatever grew. For slskd that’s <code>retention.search</code> in <code>/app/slskd.yml</code> on the PVC, which can’t be set through an environment variable. Take <code>nur sqlite backup &lt;ns&gt;</code> before deleting any database.</p>
+<h2 id="longhorn-node-stuck-diskpressureunschedulable-despite-real-free-disk-space"><a class="header" href="#longhorn-node-stuck-diskpressureunschedulable-despite-real-free-disk-space">Longhorn: node stuck <code>DiskPressure</code>/unschedulable despite real free disk space</a></h2>
+<p><strong>Symptom:</strong> A Longhorn node/disk shows <code>Schedulable: False</code> (disk condition message cites <code>ScheduledTotal greater than ProvisionedLimit</code>) even though <code>df</code>/actual usage doesn’t support it, and the k8s node itself is <code>Ready</code>.</p>
+<p><strong>Likely cause:</strong> A failed <strong>live</strong> (hot) Longhorn engine-image upgrade. The new engine controller refuses to hot-attach to a replica whose on-disk state is <code>dirty</code> (normal for an actively-serving replica) — <code>error="replica must be closed, cannot add in state: dirty"</code>, retried forever. Each failed retry leaves behind an orphaned “replacement” Replica CRD (<code>spec.active: false</code>) that reserves the volume’s <strong>full size again</strong> in Longhorn’s scheduling math, phantom-doubling reserved space for every volume stuck in this state.</p>
+<p><strong>Diagnose:</strong></p>
+<pre><code class="language-sh">kubectl get volumes.longhorn.io -n longhorn-system -o json | jq '.items[] | select(.spec.image != .status.currentImage)'
+</code></pre>
+<p>Volumes where <code>spec.image != status.currentImage</code> are candidates. Cross-reference <code>nodes.longhorn.io &lt;node&gt;</code> disk <code>scheduledReplica</code> against <code>replicas.longhorn.io</code> grouped by <code>spec.nodeID</code> — a stuck volume shows <em>two</em> Replica objects on the same node/disk (the real one with <code>started=true</code>, plus an orphaned <code>started=false</code> one).</p>
+<p><strong>Fix:</strong> Revert <code>spec.image</code> back to match <code>status.currentImage</code> to cancel the retry loop:</p>
+<pre><code class="language-sh">kubectl patch volumes.longhorn.io -n longhorn-system &lt;name&gt; --type=merge -p '{"spec":{"image":"&lt;status.currentImage value&gt;"}}'
+</code></pre>
+<p>Longhorn garbage-collects the orphaned Replica CR within ~20s and the disk’s <code>Schedulable</code> condition recovers. No downtime — the volume stays healthy/attached on the old engine image throughout.</p>
+<p>If the upgrade is actually wanted, do it <strong>offline</strong> instead (scale the workload to 0 first via the Nix-source route so the volume cleanly detaches) rather than live/hot — that avoids the dirty-replica rejection entirely.</p>
+<h2 id="iscsi-mass-pod-failures-across-almost-every-app-simultaneously"><a class="header" href="#iscsi-mass-pod-failures-across-almost-every-app-simultaneously">iSCSI: mass pod failures across (almost) every app simultaneously</a></h2>
+<p><strong>Symptom:</strong> Nearly every app in the cluster stuck <code>ContainerCreating</code>/<code>Init</code>/<code>CrashLoopBackOff</code> at once. Events show <code>FailedAttachVolume</code> (<code>DeadlineExceeded</code>), engine stuck in <code>starting</code>, CSI <code>NodeStageVolume</code> reporting “hasn’t been attached yet.”</p>
+<p><strong>Root cause (seen once):</strong> A corrupt host-level <code>iscsiadm</code> node record. <code>/etc/iscsi/nodes/iqn.../default</code> on one or more nodes contained a parameter (<code>node.session.conn_reopen_log_freq</code>) the host’s currently-running <code>iscsiadm</code> doesn’t recognize. <code>iscsiadm -m node</code> aborts entirely (exit 7) the instant it hits <em>any</em> single bad record, and Longhorn’s engine frontend shells out to <code>iscsiadm</code> on every volume attach — so one corrupt file on a node breaks attachment for every volume scheduled there.</p>
+<p><strong>Diagnose:</strong> From a <code>longhorn-system</code> instance-manager pod on the suspect node (already has <code>/host</code> mounted + <code>hostPID</code>):</p>
+<pre><code class="language-sh">nsenter --mount=/host/proc/1/ns/mnt --net=/host/proc/1/ns/net iscsiadm -m node
+</code></pre>
+<p>An <code>Unknown parameter name</code> parse error here (not a network/disk problem) is the signature of this bug.</p>
+<p><strong>Fix:</strong> <code>sed -i '/conn_reopen_log_freq/d'</code> the affected record file(s) (via the same <code>nsenter</code> shell), or <code>rm -rf</code> fully-orphaned record dirs for already-deleted volumes. Safe and surgical — Longhorn regenerates records on next login. This directory isn’t Nix-managed (it’s <code>iscsiadm</code> runtime state, not declared by <code>services.openiscsi</code> in dotfiles), so the fix persists across <code>nixos-rebuild</code>/<code>nur switch</code>.</p>
+<p><strong>Why it can recur:</strong> <code>openiscsi</code> isn’t version-pinned in dotfiles, so it drifts with flake bumps; a future nixpkgs bump could ship a build that writes this parameter again. Not something that happens on every deploy, but worth a quick recheck after a nixpkgs/flake bump that touches a node’s generation.</p>
+<h2 id="longhorn-single-volume-stuck-detachingfaulted-forever--stale-tgtd-iscsi-target-blocks-re-attach"><a class="header" href="#longhorn-single-volume-stuck-detachingfaulted-forever--stale-tgtd-iscsi-target-blocks-re-attach">Longhorn: single volume stuck <code>detaching</code>/<code>faulted</code> forever — stale <code>tgtd</code> iSCSI target blocks re-attach</a></h2>
+<p><strong>Symptom:</strong> One specific PVC’s pod stuck <code>ContainerCreating</code> indefinitely (unlike the mass-failure case above, this doesn’t spread to other apps). <code>kubectl get volumes.longhorn.io &lt;name&gt;</code> cycles <code>detaching</code>/<code>faulted</code> → <code>attaching</code>/<code>unknown</code> → back to <code>detaching</code>/<code>faulted</code> every ~10-20s, never settling. The volume’s replica CR reports <code>currentState: running</code> the whole time (the data itself is fine) — only the engine CR flaps, <code>currentState: starting</code> → <code>error</code> → <code>starting</code>, with <code>errorMsg: exit status 1</code> and a <code>generation</code> counter in the thousands from retrying for hours. The Volume CR’s <code>lastAutoSalvagedAt</code> may show Longhorn already tried and failed to self-heal.</p>
+<p>Seen taking down <code>garage</code>’s <code>garage-meta</code> PVC (2Gi, on <code>nasnix</code>), which cascades into Attic/nix-csi build failures since Garage backs the self-hosted binary cache — see <a href="nix-csi-and-binary-cache.html">nix-csi-and-binary-cache.md</a>.</p>
+<p><strong>Root cause:</strong> <code>tgtd</code> (the iSCSI target daemon Longhorn’s engine shells out to via <code>tgtadm</code>, running inside the node’s <code>instance-manager</code> pod and shared across every engine on that node) is left holding a half-torn-down target from an earlier crash — the controller LUN (LUN 0) still exists but the data LUN (LUN 1) is already gone. Every new engine attempt tries to clean up the stale target <em>before</em> creating a fresh one, calls <code>tgtadm --op delete --mode logicalunit --tid &lt;N&gt; --lun 1</code>, gets <code>tgtadm: can't find the logical unit</code> (exit 22) because LUN 1 is already gone, and aborts the whole frontend-init step instead of proceeding past it — so the engine process exits 1 and Longhorn retries from scratch, forever, without ever getting a working device.</p>
+<p><strong>Diagnose:</strong> The real error is buried among routine <code>Creating volume controller</code>/<code>Starting with replicas</code> lines from every retry — filter those out:</p>
+<pre><code class="language-sh">kubectl logs -n longhorn-system &lt;instance-manager-pod-on-that-node&gt; --since=90s | grep -v level=info
+</code></pre>
+<p>Look for <code>failed to init frontend: ... failed to delete target ... tgtadm: can't find the logical unit</code>. Cross-check the stale target directly:</p>
+<pre><code class="language-sh">kubectl exec -n longhorn-system &lt;instance-manager-pod&gt; -- tgtadm --lld iscsi --op show --mode target
+</code></pre>
+<p>The volume’s target (<code>iqn.2019-10.io.longhorn:&lt;volume-name&gt;</code>) shows only <code>LUN: 0</code> (the controller LUN) and no <code>ACL information: ALL</code> line — a healthy target always has both.</p>
+<p><strong>Fix:</strong> Manual <code>tgtadm</code> cleanup (delete connection, then LUN, then target, in that order) is unreliable once a target is in this state — deleting the target itself reliably fails with <code>tgtadm: this target is still active</code> even after its connection/nexus is already gone. The fix that actually works is a full restart of that node’s <code>instance-manager</code> pod, which restarts <code>tgtd</code> from scratch:</p>
+<pre><code class="language-sh">kubectl delete pod -n longhorn-system &lt;instance-manager-pod-on-that-node&gt;
+</code></pre>
+<p>Longhorn recreates it automatically (same name). Confirm with <code>kubectl get volumes.longhorn.io &lt;name&gt;</code> → <code>state: attached</code>, <code>robustness: healthy</code>.</p>
+<p><strong>Caveat:</strong> That instance-manager hosts <em>every</em> engine/replica scheduled on that node, not just the stuck one — deleting it briefly disrupts every other volume there too, not just a targeted fix. They re-attach automatically once the new instance-manager pod starts; confirmed safe in practice (<code>garage-data</code>, on the same node, round-tripped through <code>attached</code>/<code>healthy</code> with no data loss).</p>
+<p><strong>Why it can recur:</strong> Nothing here is pinned to a specific trigger — any abrupt engine kill mid-teardown (OOM, node pressure, a race during a previous recovery attempt) can leave <code>tgtd</code> in this half-deleted state. If it recurs often for the same volume, worth checking whether something keeps SIGKILLing the engine process rather than treating each occurrence as isolated.</p>
+<h2 id="gluetun-unhealthy01-ready-with-http-500-readiness-probe-even-though-the-vpn-works-fine"><a class="header" href="#gluetun-unhealthy01-ready-with-http-500-readiness-probe-even-though-the-vpn-works-fine">Gluetun: <code>Unhealthy</code>/<code>0/1 Ready</code> with HTTP 500 readiness probe, even though the VPN works fine</a></h2>
+<p><strong>Symptom:</strong> <code>gluetun</code> stuck not-Ready for hours. Readiness probe fails (<code>HTTP probe failed with statuscode: 500</code>), but the control-server API (<code>/v1/vpn/status</code> → <code>running</code>, <code>/v1/publicip/ip</code> → correct exit IP) and actual proxied HTTP traffic both work the whole time. Cascades: any app gated behind gluetun’s proxy (e.g. <code>slskd</code>’s <code>wait-for-gluetun</code> init container polling gluetun’s Service on port 8888) hangs forever waiting for it to go Ready.</p>
+<p><strong>Cause:</strong> Gluetun’s periodic health check pings <code>1.1.1.1</code>/<code>8.8.8.8</code> over ICMP through the tunnel. Some Mullvad WireGuard exit servers silently drop/rate-limit ICMP for abuse prevention — the tunnel and proxy are completely fine, but gluetun treats the ICMP failure as fatal.</p>
+<p><strong>Diagnose:</strong> <code>curl</code>/<code>nc</code> the health endpoint body from inside the pod (<code>http://127.0.0.1:9999/</code>). If it cites ICMP echo timeouts specifically (as opposed to DNS/HTTP dial failures, which look different and mean something else, e.g. a real cold-start issue), it’s this.</p>
+<p><strong>Fix:</strong> <code>kubectl delete pod -n gluetun &lt;pod&gt;</code> — the Deployment recreates it, gluetun reconnects (often to a different Mullvad server), and the ICMP check usually passes on the new connection. Recheck any app gated behind it afterward; they typically self-resolve once gluetun goes Ready without needing their own restart.</p>
+<h2 id="working-on-a-node-with-kubectl-debug-node"><a class="header" href="#working-on-a-node-with-kubectl-debug-node">Working on a node with <code>kubectl debug node/...</code></a></h2>
+<ul>
+<li>Use <code>--profile=sysadmin</code> whenever you need block devices or root-owned host files; the default profile isn’t privileged.</li>
+<li><code>kubectl debug -it</code> here usually can’t get a real TTY (“Unable to use a TTY”) and falls back to streaming. That stream can drop while the command keeps running server-side, so a long <code>find -delete</code> can look finished when it isn’t (or vice versa). For anything long, run it non-interactively (<code>kubectl debug node/&lt;n&gt; --image=busybox -- sh -c '...'</code>, no <code>-it</code>) and poll the debugger pod’s <code>.status.phase</code> + <code>kubectl logs</code> for the real result.</li>
+<li>Every invocation leaves a <code>node-debugger-&lt;node&gt;-&lt;random&gt;</code> pod behind (in whatever namespace the context points at, often <code>argocd</code>). Delete them when done.</li>
+<li>An app pod that’s crash-looping (container restarts, pod not recreated) keeps its PVCs attached, and their mounts live at <code>/var/lib/kubelet/pods/&lt;pod-uid&gt;/volumes/kubernetes.io~csi/&lt;pv-name&gt;/mount</code> on the host — you can edit volume contents there without scaling anything down.</li>
+<li>Images built on the nix-csi scratch image (e.g. attic) have no shell. For a database-backed app, <code>kubectl exec</code> into <code>postgresql-0</code> (namespace <code>postgresql</code>, <code>psql -U postgres -d &lt;db&gt;</code>) or the mariadb pod instead.</li>
+</ul>
+<h2 id="argocd-retries-a-statefulset-patch-forever-immutable-field"><a class="header" href="#argocd-retries-a-statefulset-patch-forever-immutable-field">ArgoCD retries a StatefulSet patch forever (immutable field)</a></h2>
+<p>Changing an immutable StatefulSet field (<code>serviceName</code>, <code>volumeClaimTemplates</code>, selectors) makes ArgoCD retry the same failing patch on every sync. Fix: <code>kubectl delete statefulset &lt;name&gt; --cascade=orphan</code> (leaves pods and PVCs alone) so the next sync recreates it, then delete the orphaned old pod so the new StatefulSet starts a correct one.</p>
+<h2 id="mariadb-full-restore-gotchas"><a class="header" href="#mariadb-full-restore-gotchas">MariaDB: full restore gotchas</a></h2>
+<p>From the 2026-09-07 bitnami→groundhog2k migration; all of these will happen again on any full restore of this instance:</p>
+<ul>
+<li><strong>Backups:</strong> the dump pipeline must run under <code>set -eo pipefail</code>. With only <code>set -e</code>, a failing <code>mysqldump | gzip</code> produced a truncated “successful” backup (check that the file ends with a newline / a complete statement).</li>
+<li><strong>Duplicate FK names:</strong> booklore’s and romm’s ORMs name unnamed foreign keys <code>1</code>, <code>2</code>, …, which collide across tables on restore. Rewrite every <code>CONSTRAINT `N` </code> to a unique name in the dump first (cosmetic; doesn’t change data or relationships). Not automated.</li>
+<li><strong><code>healthcheck</code> user disappears:</strong> <code>mysqldump --all-databases</code> includes the <code>mysql</code> schema, so restoring it replaces the grant tables with the old server’s users. The image’s <code>healthcheck</code> user (used by the chart’s probes) is gone, and the pod crash-loops with <code>Access denied for user 'healthcheck'@'localhost'</code> on the <em>next</em> restart. The password is still in <code>/var/lib/mysql/.my-healthcheck.cnf</code>; recreate it with <code>CREATE USER IF NOT EXISTS 'healthcheck'@'localhost' IDENTIFIED BY '&lt;that password&gt;'; GRANT USAGE ON *.* TO 'healthcheck'@'localhost';</code>.</li>
+<li><strong>“Table doesn’t exist” after a restore:</strong> check the source dump first (<code>grep -c 'CREATE TABLE `&lt;t&gt;`' dump.sql</code>) before blaming the restore. romm’s DB was already missing <code>roms_metadata</code>, the <code>sibling_roms</code>/<code>virtual_collections</code> <strong>views</strong> and the <code>virtual_collection_roms_ai</code>/<code>_au</code> <strong>triggers</strong> before the migration (recreated by hand on 2026-09-07). When recreating, take the DDL from the app’s migrations at the <strong>deployed release tag</strong> (<code>gh api repos/&lt;org&gt;/&lt;repo&gt;/contents/&lt;path&gt;?ref=&lt;tag&gt;</code>), not the default branch; ORM model classes can’t tell you whether something is a table or a view. Check views and triggers too, not just the table the error names. <code>mariadb -e</code> splits on <code>;</code> inside <code>BEGIN...END</code>, so wrap trigger DDL in <code>DELIMITER $$ ... $$ DELIMITER ;</code>.</li>
+</ul>
+<h2 id="self-hosted-binary-cache--nix-csi-build-failures"><a class="header" href="#self-hosted-binary-cache--nix-csi-build-failures">Self-hosted binary cache / nix-csi build failures</a></h2>
+<p>See <a href="nix-csi-and-binary-cache.html">nix-csi-and-binary-cache.md</a> — covers the pinned <code>nix-csi</code> flake input, the self-hosted Attic Nix cache (currently backed by Garage; RustFS was the original backend, now disabled but still referenced by a couple of unmigrated apps), and how failures in either cascade into <code>nix-csi</code>/build failures in ways that aren’t obvious from the nix-csi side alone.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../../modules/kubernetes/docs/static-sites.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../../options/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../../modules/kubernetes/docs/static-sites.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../../options/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../../mark-09e88c2c.min.js"></script>
+        <script src="../../../searcher-09f2665d.js"></script>
+
+        <script src="../../../clipboard-1626706a.min.js"></script>
+        <script src="../../../highlight-abc7f01d.js"></script>
+        <script src="../../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

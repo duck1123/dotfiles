@@ -1,0 +1,531 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>nur commands - Dotfiles</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-f398b6a7.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-35abb00c.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Dotfiles</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/duck1123/dotfiles" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="nur-commands"><a class="header" href="#nur-commands">nur commands</a></h1>
+<p>Every task in this repo runs through <a href="https://github.com/nur-taskrunner/nur">nur</a>, a Nushell-based task runner. This page is the reference for those tasks: what each one does, its flags, and the gotchas worth knowing before you run it.</p>
+<h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
+<ul>
+<li>Tasks are <code>export def "nur &lt;task&gt;"</code> commands in <code>scripts/nur.nu</code>. The <code>nurfile</code> at the repo root just does <code>overlay use scripts/nur.nu</code>.</li>
+<li><code>nur</code> finds the <code>nurfile</code> from the repo root or any subdirectory, and tasks always run with the repo root as CWD.</li>
+<li><code>scripts/nur.nu</code> is local to this repo; it isn’t deployed to any host.</li>
+<li><code>nur --help</code> lists every task with its doc comment. Nushell tab completion works for hosts (<code>--host</code>), targets (<code>os</code>/<code>home</code>/<code>k8s</code>), secret files and app names.</li>
+</ul>
+<h3 id="getting-nur"><a class="header" href="#getting-nur">Getting <code>nur</code></a></h3>
+<p>On hosts with the <code>nushell</code> feature, <code>nur</code> is already on <code>PATH</code>. Before home-manager has run, use <code>nix run .#pnu</code> or the devShell (see <a href="setup.html#3-tools-nur-and-the-devshell">setup.md</a>).</p>
+<h3 id="hosts-and---host"><a class="header" href="#hosts-and---host">Hosts and <code>--host</code></a></h3>
+<p>Host lists and <code>--host</code> resolution come from <code>nix eval --json .#hostInfo</code> (the working tree), so a new <code>hosts/&lt;name&gt;.nix</code> is picked up automatically once it’s <code>git add</code>ed. <code>--host</code> takes a host’s <code>sshHost</code> (e.g. <code>vallen</code> for <code>vavirl-pw0bwnq8</code>) or its hostname, and maps it to that host’s <code>homeConfiguration</code> / <code>nixosConfiguration</code>.</p>
+<h2 id="build-and-switch"><a class="header" href="#build-and-switch">Build and switch</a></h2>
+<p>Both commands take positional targets <code>os</code>, <code>home</code> and <code>k8s</code>. With no target they act on <code>os</code> and <code>home</code>; <code>k8s</code> is opt-in only. On a host that isn’t NixOS (e.g. steamdeck, vallen), a plain local <code>nur build</code>/<code>nur switch</code> quietly skips <code>os</code>; naming <code>os</code> explicitly, or passing <code>--host</code>/<code>--all</code>, makes it fail instead. On a <code>home-manager.embedded</code> host (nasnix, edgenix, nixmini) home-manager is part of the NixOS config, so <code>os</code> covers it: <code>home</code> is skipped when no target is named, and naming it fails. <code>--all</code> builds such hosts’ <code>os</code> only.</p>
+<h3 id="nur-build"><a class="header" href="#nur-build"><code>nur build</code></a></h3>
+<pre><code class="language-sh">nur build                      # build this host's os + home configs
+nur build home                 # only home-manager
+nur build home k8s             # home-manager + k8s manifests
+nur build --host edgenix       # build another host's configs (no activation)
+nur build --all                # build every host's os + home configs (skips hosts of a system this machine can't build, e.g. frame on x86_64)
+nur build --tarball --host vavirl-pw0bwnq8   # NixOS-WSL tarball builder (see setup.md)
+</code></pre>
+<ul>
+<li>All selected os/home outputs are built as one <code>nom</code> graph, so progress shows in one place. Locally, <code>nh home build</code> / <code>nh os build</code> then run on top to print package diffs.</li>
+<li><code>--fallback</code> passes <code>--fallback</code> to Nix (build locally when a substituter fails, e.g. a flaky Attic).</li>
+<li><code>k8s</code> runs <code>nur k8s switch-charts</code>: it renders manifests into <code>kubernetes/manifests/</code> but deploys nothing. It can’t be combined with <code>--host</code>.</li>
+<li><code>--all</code> and <code>--host</code> are mutually exclusive, as are <code>--tarball</code> and <code>--all</code>.</li>
+</ul>
+<h3 id="nur-switch"><a class="header" href="#nur-switch"><code>nur switch</code></a></h3>
+<pre><code class="language-sh">nur switch                     # home-manager + NixOS on this host
+nur switch home                # home-manager only
+nur switch os                  # NixOS only
+nur switch os --boot           # make the new NixOS generation the boot default without activating it
+nur switch --host inspernix    # build locally, copy to inspernix, activate home + os there
+nur switch --host edgenix os   # same, NixOS only
+nur switch k8s                 # build manifests, review in magit, confirm, push = deploy
+nur switch k8s --no-review     # same without the review/confirmation
+</code></pre>
+<ul>
+<li>Locally, <code>home</code> builds with <code>nom</code> first, then runs <code>home-manager switch</code> with a timestamped backup extension (<code>-b backup.&lt;epoch&gt;</code>). <code>os</code> builds with <code>nom</code>, then <code>sudo nixos-rebuild switch</code> (or <code>boot</code>). If the switch fails, the last 50 journal lines are printed.</li>
+<li>With <code>--host</code>, everything is built locally, <code>nix copy</code>’d over SSH and activated remotely. Activating <code>os</code> prompts for the remote sudo password. Prerequisites: key-based SSH to the host, and sudo there.</li>
+<li><code>--fallback</code> passes <code>--fallback</code> to every Nix build it runs (local or <code>--host</code>, os, home and the k8s render), same as <code>nur build --fallback</code>.</li>
+<li>Switching <code>os</code> keeps you in the environment you’re running. Each specialisation (non-primary environment) writes its name to <code>/etc/nixos-specialisation</code>; when that file exists, <code>nur switch os</code> activates the same specialisation of the new build (<code>nixos-rebuild switch --specialisation &lt;name&gt;</code> locally, <code>&lt;toplevel&gt;/specialisation/&lt;name&gt;/bin/switch-to-configuration</code> with <code>--host</code>). If the new build no longer has that specialisation, it warns and activates the primary. <code>--boot</code> always makes the primary the boot default.</li>
+<li><code>--boot</code> only applies to the <code>os</code> target. Use it when activation itself is slow or risky (e.g. a kernel or k3s change on a cluster node).</li>
+<li><code>k8s</code> is the same as <code>nur k8s deploy</code> (see <a href="#kubernetes-manifests">Kubernetes manifests</a>). It <strong>deploys to the cluster</strong>, so it can’t be combined with <code>--host</code>.</li>
+</ul>
+<h3 id="other-nixos-helpers"><a class="header" href="#other-nixos-helpers">Other NixOS helpers</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur diff-os --host &lt;h&gt;</code></td><td>Build <code>&lt;h&gt;</code>’s system locally and <code>nix store diff-closures</code> it against what’s running there. <code>--host</code> is required.</td></tr>
+<tr><td><code>nur dry-run-os [--host &lt;h&gt;]</code></td><td><code>nixos-rebuild dry-activate</code>, locally or against a remote host.</td></tr>
+<tr><td><code>nur bootstrap-os</code></td><td>First switch on a fresh NixOS install where <code>nix-command</code>/<code>flakes</code> aren’t enabled yet (<code>nh os boot .</code> with them forced on).</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="validation-and-formatting"><a class="header" href="#validation-and-formatting">Validation and formatting</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur check</code></td><td><code>nix flake check</code></td></tr>
+<tr><td><code>nur ci</code></td><td><code>nur check</code> followed by <code>nur build --all</code></td></tr>
+<tr><td><code>nur format</code></td><td>Run <code>nixfmt</code> on every <code>.nix</code> file</td></tr>
+<tr><td><code>nur lint</code> / <code>nur lint nix</code></td><td><code>statix check .</code></td></tr>
+<tr><td><code>nur lint nushell</code></td><td><code>nu-lint</code>, failing on warnings as well as errors. Not part of <code>nur lint</code>/<code>nur ci</code> yet because of existing warnings in <code>scripts/nur.nu</code>.</td></tr>
+<tr><td><code>nur docs [--print]</code></td><td>Build <code>.#docs</code>, the docs as an <a href="https://rust-lang.github.io/mdBook/">mdBook</a> site, and open it with <code>xdg-open</code>. <code>--print</code> only prints the <code>file://</code> URL. It has <code>README.md</code>, <code>docs/</code>, <code>modules/kubernetes/docs/</code> and the option reference (<code>host.*</code> including every feature, plus other repo-declared NixOS and home-manager options). Built by <code>modules/flake/docs.nix</code> with <code>docs-book.py</code> (links outside the book become GitHub links); the options come from inspernix’s evaluation (a host with a standalone home) via <code>nixosOptionsDoc</code>, and are also <code>.#docs-markdown</code>, which <code>nur site</code> uses.</td></tr>
+<tr><td><code>nur docs publish</code></td><td>Build <code>.#docs</code> and force-push it as the only commit on origin’s <code>gh-pages</code> branch, which GitHub Pages serves at <a href="https://duck1123.github.io/dotfiles/">https://duck1123.github.io/dotfiles/</a>. Built from the working tree, so uncommitted doc edits go out too (the commit message says so).</td></tr>
+<tr><td><code>nur site [--no-options]</code></td><td>Live preview of the repo’s docs as a <a href="https://doccupine.com">Doccupine</a> site at <code>http://localhost:3000</code> (port in <code>site/doccupine.json</code>). The Markdown in <code>README.md</code>, <code>docs/</code> and <code>modules/kubernetes/docs/</code> stays the source: it’s copied into <code>site/docs/</code> as MDX (frontmatter added, <code>{</code>/<code>&lt;</code> escaped outside code, headings left unescaped for the “On this page” list with <code>&lt;name&gt;</code> written as <code>‹name›</code>, links to other docs turned into site routes and other repo links into GitHub links), and edits to <code>docs/</code> or <code>modules/kubernetes/docs/</code> are re-copied while it runs (<code>README.md</code> isn’t watched). The option reference (<code>.#docs-markdown</code>, the pages <code>nur docs</code> shows) is built once at start and staged under <strong>Options</strong>; restart to pick up option changes, or pass <code>--no-options</code> to skip the Nix evaluation. Doccupine generates the Next.js app in <code>site/nextjs-app/</code>. Both dirs are gitignored. Uses <code>doccupine</code> from PATH (<code>features.documentation</code>), else <code>nix run .#doccupine</code>.</td></tr>
+<tr><td><code>nur site build [--production] [--no-options]</code></td><td>Copy the docs (option reference included unless <code>--no-options</code>) and generate <code>site/nextjs-app/</code> once. <code>--production</code> also installs its dependencies and runs <code>next build</code> with the flake’s node and pnpm.</td></tr>
+<tr><td><code>nur site stage [--no-options]</code></td><td>Only copy the docs into <code>site/docs/</code> as MDX</td></tr>
+</tbody>
+</table>
+</div>
+<p>Flake inputs are updated with plain <code>nix flake update</code>; there’s no task for it.</p>
+<h2 id="secrets"><a class="header" href="#secrets">Secrets</a></h2>
+<p>Secrets are encrypted with sops and age keys; <a href="secrets.html">secrets.md</a> covers the files, who can decrypt them and how to add a key. <code>secrets/k8s.enc.yaml</code> is the default file for every task below. Pass another file with <code>--file</code> for <code>keys</code>/<code>check</code>/<code>exec</code>, or as a positional argument for the rest.</p>
+<pre><code class="language-sh">nur secrets edit [file]          # edit in $EDITOR; no plaintext ever touches disk
+nur secrets decrypt [file]       # secrets/k8s.enc.yaml -&gt; secrets/k8s.yaml (git-ignored)
+nur secrets encrypt [file]       # secrets/k8s.yaml -&gt; secrets/k8s.enc.yaml with the right creation rule
+nur secrets keys [prefix]        # list dotted key paths, e.g. postgresql.adminPassword (no decryption)
+nur secrets check &lt;path&gt;...      # set? length + sha256 prefix, never the value
+nur secrets exec VAR=path... cmd [args...]   # run cmd with secrets as env vars, output redacted
+nur secrets windows-key          # read the Windows product key from ACPI firmware (sudo)
+</code></pre>
+<ul>
+<li>
+<p><code>edit</code> is the normal way to change a secret. <code>decrypt</code>/<code>encrypt</code> only work on <code>*.enc.*</code> files and refuse to write a plaintext path that isn’t git-ignored. Delete the plaintext once you’ve re-encrypted it.</p>
+</li>
+<li>
+<p><code>exec</code> maps each leading <code>VAR=dotted.path</code> to an env var, then runs the rest as the command. Any secret value in its stdout/stderr comes out as <code>[REDACTED:VAR]</code>. Reference the variable inside the command, not on the outer command line:</p>
+<pre><code class="language-sh">nur secrets exec PGPASSWORD=postgresql.adminPassword sh -c 'psql -h db -U postgres -c "\l"'
+nur secrets exec --file secrets/mcp.yaml TOKEN=trilium_token sh -c 'curl -H "Authorization: $TOKEN" ...'
+</code></pre>
+<p><code>--no-redact</code> streams output (and stdin) unfiltered for interactive use.</p>
+</li>
+<li>
+<p>Changing a secret’s value updates the k8s Secret on the next deploy, but pods read <code>secretKeyRef</code> env vars at startup, so run <code>nur apps restart &lt;name&gt;</code> afterwards.</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>Agents:</strong> never put a secret value into the conversation; see <a href="secrets.html#rules-for-agents">secrets.md</a>.</p>
+</blockquote>
+<h2 id="kubernetes-manifests"><a class="header" href="#kubernetes-manifests">Kubernetes manifests</a></h2>
+<p>App definitions live in <code>appTemplates/</code> and <code>clusters/dev/</code>. nixidy renders them into <code>kubernetes/manifests/</code>, a checkout of the private <code>argo-manifests</code> repo, which ArgoCD syncs from. Nothing reaches the cluster until those manifests are pushed. See <a href="../modules/kubernetes/docs/deployment-workflow.html">deployment-workflow.md</a> for the gotchas, and <a href="../modules/kubernetes/docs/bootstrap.html">bootstrap.md</a> for setting up a new cluster.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur k8s deploy [--no-review] [--fallback]</code></td><td><code>switch-charts</code> (<code>--fallback</code> is passed on to it), then (unless <code>--no-review</code>) opens the changes in magit and asks before running <code>push</code> (the prompt starts on Abort, so a bare Enter doesn’t deploy). <strong>Deploys.</strong> <code>nur switch k8s</code> calls this.</td></tr>
+<tr><td><code>nur k8s switch-charts [--fallback]</code></td><td>Fetch and hard-reset <code>kubernetes/manifests/</code> to its upstream (dropping any uncommitted or unpushed changes there), then render manifests into <code>kubernetes/manifests/dev/</code> (plus sops secrets, post-processing, and pushing pinned store paths to Attic). Local only; inspect with <code>git -C kubernetes/manifests diff</code>.</td></tr>
+<tr><td><code>nur k8s push</code></td><td>Commit and push whatever changed in <code>kubernetes/manifests/</code>, reusing the latest dotfiles commit’s message, prefixed with <code>[dirty]</code> if dotfiles has uncommitted changes (override with <code>COMMIT_MSG=...</code>). <strong>This is the deploy step.</strong></td></tr>
+<tr><td><code>nur k8s manifests init</code></td><td>One-time: clone <code>argo-manifests</code> into <code>kubernetes/manifests/</code>.</td></tr>
+<tr><td><code>nur k8s manifests sync</code></td><td><code>git pull</code> the manifests checkout.</td></tr>
+<tr><td><code>nur k8s generate-deploy-key</code></td><td>Generate an SSH deploy key pair for <code>argo-manifests</code>.</td></tr>
+<tr><td><code>nur k8s bootstrap-argocd-repo</code></td><td>One-time: apply ArgoCD’s repo credential for <code>argo-manifests</code> from secrets.</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The review step needs a terminal and blocks until you close the emacs frame (<code>C-x 5 0</code>). If you abort, the changes stay uncommitted in <code>kubernetes/manifests/</code>; push them later with <code>nur k8s push</code>, before the next render resets them away. If nothing changed, it says so and stops.</li>
+<li>The dotfiles source change still needs committing to this repo separately.</li>
+</ul>
+<blockquote>
+<p><strong>Agents:</strong> <code>nur switch k8s</code> / <code>nur k8s deploy</code> / <code>nur k8s push</code> deploy to the cluster, so confirm before running them. Pass <code>--no-review</code> to <code>switch k8s</code> and <code>k8s deploy</code> (there’s no terminal); <code>push</code> has no review step and takes no flag. Use <code>nur k8s switch-charts</code> when you only need to see the rendered diff.</p>
+</blockquote>
+<h2 id="cluster-operations"><a class="header" href="#cluster-operations">Cluster operations</a></h2>
+<h3 id="apps"><a class="header" href="#apps">Apps</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur apps list</code></td><td>Every app name (from <code>appTemplates/</code> and <code>modules/kubernetes/nixidy-apps/</code>).</td></tr>
+<tr><td><code>nur apps restart &lt;name&gt;</code></td><td><code>kubectl rollout restart</code> the Deployment named <code>&lt;name&gt;</code> in namespace <code>&lt;name&gt;</code> (falling back to a StatefulSet) and wait for it. Apps with another namespace or several workloads (Helm charts, nix-csi) need a manual <code>kubectl</code> restart.</td></tr>
+<tr><td><code>nur apps enable &lt;name&gt;</code> / <code>nur apps disable &lt;name&gt;</code></td><td>Set the app’s <code>enable</code> in <code>clusters/dev/state.json</code>. Disabling prunes its resources, PVCs included; pinned volumes survive.</td></tr>
+<tr><td><code>nur apps scale &lt;name&gt; &lt;n&gt;</code></td><td>Set the app’s <code>replicas</code> in <code>clusters/dev/state.json</code>. 0 stops it but keeps it deployed. Only apps whose template sets <code>uses-replicas</code> have the option; for others the build fails.</td></tr>
+</tbody>
+</table>
+</div>
+<p>These only edit <code>clusters/dev/state.json</code> (always the dev cluster); commit and deploy to apply. Don’t use <code>kubectl scale</code>: ArgoCD’s selfHeal reverts it.</p>
+<h3 id="argocd"><a class="header" href="#argocd">ArgoCD</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur argocd refresh [name]</code></td><td>Make ArgoCD re-diff against git now instead of waiting for its poll interval. No name = every Application. Doesn’t apply anything, run hooks, or retry a failed operation.</td></tr>
+<tr><td><code>nur argocd sync [name]</code></td><td>Start a real sync (applies changes, runs <code>Sync</code>/<code>PostSync</code> hooks). Uses <code>argocd --core</code> against a temporary kubeconfig set to the <code>argocd</code> namespace, so no port-forward or login is needed. No name = every Application.</td></tr>
+<tr><td><code>nur argocd install</code></td><td>Install or upgrade ArgoCD from <code>kubernetes/infra-manifests/argocd/</code> (downloads <code>install.yaml</code> first if missing). Safe to re-run. The dev cluster’s server (<code>nasnix</code>, <code>kubernetes.argocd.enable</code>) applies the same directory through k3s, so normally switching that host is enough.</td></tr>
+<tr><td><code>nur argocd update-manifest [tag]</code></td><td>Download ArgoCD’s <code>install.yaml</code> for a release tag (e.g. <code>v3.5.7</code>; default: upstream’s <code>stable</code> branch) into <code>kubernetes/infra-manifests/argocd/</code>; commit it to pin the version. Read the upstream upgrade guide for each minor version you cross.</td></tr>
+<tr><td><code>nur argocd apply-master</code></td><td>Apply <code>kubernetes/infra-manifests/00-master.yaml</code>, the app-of-apps that tracks <code>dev/apps</code> in <code>argo-manifests</code>. Only needed when bootstrapping a cluster that doesn’t have <code>00-master</code> yet.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="port-forwards"><a class="header" href="#port-forwards">Port-forwards</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur forward argocd</code></td><td>ArgoCD UI on https://localhost:8080</td></tr>
+<tr><td><code>nur forward traefik</code></td><td>Traefik dashboard on http://localhost:9000</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="databases"><a class="header" href="#databases">Databases</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur postgres list</code></td><td>Databases and their sizes.</td></tr>
+<tr><td><code>nur postgres backup [--database db] [--output-dir dir]</code></td><td><code>pg_dump</code> every database (or one) to <code>./backups/postgresql/</code> as both <code>&lt;db&gt;_&lt;timestamp&gt;.sql.gz</code> and <code>.custom</code>.</td></tr>
+<tr><td><code>nur postgres list-backups</code></td><td>List the nightly dumps in the NAS’s <code>DatabaseBackups/postgresql</code> (via a throwaway pod).</td></tr>
+<tr><td><code>nur postgres restore &lt;file&gt; [--database db] [--recreate]</code></td><td>Restore a local <code>.sql</code>, <code>.sql.gz</code> or <code>.custom</code> file. The target database is inferred from a <code>&lt;db&gt;_&lt;YYYYMMDD&gt;_&lt;HHMMSS&gt;</code> filename unless <code>--database</code> is given; <code>--recreate</code> drops it first. A bare filename that doesn’t exist locally restores that dump from the PVC via a Job.</td></tr>
+<tr><td><code>nur mariadb list-backups</code></td><td>List the nightly dumps in the NAS’s <code>DatabaseBackups/mariadb</code>.</td></tr>
+<tr><td><code>nur mariadb restore [--backup-file f]</code></td><td>Restore a dump from the PVC via a Job (prompts with the list if no file is given). <strong>Replaces all existing databases.</strong></td></tr>
+<tr><td><code>nur sqlite list &lt;ns&gt;</code></td><td>SQLite databases (found by file header) on the namespace’s Longhorn PVCs, with sizes. NFS PVCs are skipped. <code>excluded</code> marks the ones <code>backup</code> skips by default.</td></tr>
+<tr><td><code>nur sqlite backup &lt;ns&gt; [--pvc p] [--exclude re] [--output-dir dir]</code></td><td>Consistent online copy of each database (<code>sqlite3 .backup</code>, then <code>integrity_check</code>), gzipped to <code>./backups/sqlite/&lt;ns&gt;/&lt;timestamp&gt;/&lt;pvc&gt;/&lt;path&gt;.gz</code>. Safe while the app runs: a throwaway <code>sqlite-helper-*</code> pod mounts the PVCs on the app’s node. <code>--exclude</code> defaults to paths under a <code>backup/</code> or <code>backups/</code> dir; <code>""</code> keeps everything.</td></tr>
+<tr><td><code>nur sqlite restore &lt;dir-or-file&gt;</code></td><td>Restore a whole backup run directory or one <code>.gz</code> from it, inferring namespace, PVC and path from the layout. Refuses while any pod mounts the PVC: <code>nur apps scale &lt;app&gt; 0</code> and deploy first (not <code>kubectl scale</code>). Backs the current databases up to <code>&lt;timestamp&gt;-pre-restore/</code> first, keeps file owner and mode, and deletes stale <code>-wal</code>/<code>-shm</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="longhorn-cold-archive"><a class="header" href="#longhorn-cold-archive">Longhorn cold archive</a></h3>
+<p>Copies detached Longhorn volumes (apps that are off but whose data you want to keep) to the NAS’s <code>ClusterBackups</code> share in two forms. A <strong>block backup</strong> goes to <code>backupstore/</code>, the cluster’s Longhorn backup target, for an exact restore: restore it into a new volume and re-enable the app. A <strong>file export</strong> goes to <code>exports/&lt;ns&gt;/&lt;pvc&gt;/</code>, with <code>data/</code>, <code>MANIFEST.sha256</code> and <code>INFO</code>, for browsing or copying files out. Neither task ever deletes the source volume.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur longhorn cold-archive &lt;ns&gt;/&lt;pvc&gt; | &lt;ns&gt; | &lt;volume&gt; [--as &lt;ns&gt;/&lt;pvc&gt;]</code></td><td>For each matching detached volume: snapshot plus Longhorn backup (<code>cold-&lt;id&gt;</code>), a read-only file copy checked against a sha256 manifest, then a restore of the block backup into a scratch volume checked against the same manifest, owners and modes. Labels the Backup <code>cold-verified=true</code>. Scratch PVs/PVCs/pods go in the <code>volume-export</code> namespace and are removed afterwards. A bare <code>&lt;ns&gt;</code> takes all its detached volumes. Two volumes sharing a PVC name get <code>-&lt;id&gt;</code> added to their export folder. <code>--as</code> names the export for a volume given by name whose PVC Longhorn no longer records.</td></tr>
+<tr><td><code>nur longhorn cold-list</code></td><td>Detached volumes with their app’s <code>enable</code> from <code>clusters/dev/state.json</code>, and their cold backup’s state and whether the restore check passed.</td></tr>
+<tr><td><code>nur longhorn cold-restore &lt;ns&gt;/&lt;pvc&gt; [--volume &lt;name&gt;] [--backup &lt;cold-…&gt;] [--pin &lt;app&gt;.&lt;key&gt;] [--verify] [--node &lt;n&gt;]</code></td><td>Restore an archived volume from its newest verified <code>cold-*</code> backup under its original volume name, so the app’s pin in <code>clusters/dev/state.json</code> binds to it unchanged; then <code>nur apps enable &lt;app&gt;</code> and deploy. Refuses while a volume of that name exists. <code>--volume</code> picks one when the PVC had several. An unpinned volume needs <code>--pin</code>, which writes the pin. <code>--verify</code> checks the files against the export’s manifest, owners and modes, on the app’s <code>hostAffinity</code> node (or <code>--node</code>), since the replica moves to whichever node mounts the volume. The volume gets <code>dataLocality: best-effort</code>, so its replica follows the app’s pod.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="nas-archive-recovery_backup-drive"><a class="header" href="#nas-archive-recovery_backup-drive">NAS archive (RECOVERY_BACKUP drive)</a></h3>
+<p>Copies folders from the NAS’s <code>/volume1</code> onto the RECOVERY_BACKUP USB drive attached to it, at the same path (<code>TV/Looney Tunes</code> → <code>&lt;drive&gt;/TV/Looney Tunes</code>). Jobs run on the NAS over SSH as the systemd unit <code>nas-archive-&lt;path&gt;</code>, so they survive this machine sleeping. Every job’s disk reads and writes on <code>/volume1</code> and the drive are capped at <code>--bwlimit</code> (default 60M; <code>0</code> = none) through the unit’s cgroup, which throttles hashing as well as the copy: an uncapped hash of the drive hung the whole NAS. <code>scripts/nas-archive.sh</code> is reinstalled to <code>/usr/local/bin/nas-archive</code> on every run. Each folder’s sha256 manifest stays on the drive as <code>.archive.sha256</code>. Every outcome is appended to <code>ARCHIVE.log</code> at the drive’s root.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur nas archive &lt;share/folder&gt; [--dry-run] [--skip-arr] [--bwlimit 60M]</code></td><td>Copy (resumable rsync), hash the source, then check the drive copy against it with the page cache dropped. <strong>Doesn’t delete the source</strong>: a verified run prints the <code>rm</code> command. Re-running resumes. For a <code>TV/&lt;show&gt;</code> or <code>Movies/&lt;movie&gt;</code> folder it first sets <code>Monitored = false</code> in Sonarr’s or Radarr’s database, and refuses while that app is running (unmonitor in its UI, then pass <code>--skip-arr</code>).</td></tr>
+<tr><td><code>nur nas archive-verify &lt;share/folder&gt; [--bwlimit 60M]</code></td><td>Re-check a folder on the drive against its manifest (bit-rot check for the offline copy).</td></tr>
+<tr><td><code>nur nas archive-adopt &lt;share/folder&gt; [--bwlimit 60M]</code></td><td>For a folder moved some other way (e.g. UGOS File Manager): fix the root-owned <code>000</code> directories UGOS leaves, then write its manifest. Refuses if the source still exists or UGOS temp files are present.</td></tr>
+<tr><td><code>nur nas fix-perms &lt;share[/folder]&gt; [--dry-run] [--dir-mode 775] [--file-mode 664]</code></td><td>Set directories to 775 and files to 664 under <code>/volume1/&lt;path&gt;</code>, on the NAS as duck (fast; no NFS walk). Only touches files duck owns and reports any others. Prints counts.</td></tr>
+<tr><td><code>nur nas archive-status</code></td><td>Running and finished jobs, the last journal lines of running ones, the <code>FAILED</code> lines (e.g. which files didn’t match) of failed ones, drive free space, and the end of <code>ARCHIVE.log</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="other-cluster-helpers"><a class="header" href="#other-cluster-helpers">Other cluster helpers</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur kuma-cli config</code></td><td>Write <code>~/.config/kuma/config.toml</code> (mode 600) from uptime-kuma’s ingress host and AutoKuma’s credentials secret, so <code>kuma</code> works without flags. Re-run after rotating the password.</td></tr>
+<tr><td><code>nur install cert-manager</code></td><td>Apply the pinned cert-manager release manifest.</td></tr>
+<tr><td><code>nur watch-pods</code> / <code>nur watch-namespaces</code></td><td><code>watch kubectl get ...</code> across all namespaces.</td></tr>
+<tr><td><code>nur k3s wipe</code></td><td><code>sudo rm -rf</code> this node’s <code>/etc/rancher/k3s</code> and <code>/var/lib/rancher/k3s</code>. <strong>Destroys local k3s state.</strong></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="media"><a class="header" href="#media">Media</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur media fs3d-to-sbs &lt;file&gt; [-o out.mkv] [--swap] [--half] [--qp 20] [--device /dev/dri/renderD128]</code></td><td>Convert frame-sequential 3D (FS3D, alternating left/right frames at 48 fps) to full side-by-side at 24 fps (3840×1080, or 1920×1080 with <code>--half</code>) for VR players such as the Steam Frame’s. Encodes with <code>hevc_vaapi</code> on the GPU; copies audio and subtitles; tags the output <code>stereo_mode=left_right</code>. Writes <code>&lt;name&gt;.SBS.mkv</code> next to the input by default. <code>--swap</code> if depth looks inside out.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="dashboard-ui-and-inbox-app"><a class="header" href="#dashboard-ui-and-inbox-app">Dashboard UI and inbox app</a></h2>
+<p><code>resources/apps/dashboard-ui/</code> holds shared React components with a Storybook, deployed by <code>nur switch k8s</code> as the <code>storybook</code> app. The <code>ui</code> tasks install <code>node_modules</code> on first use.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur ui dev</code></td><td>Storybook with live reload on http://localhost:6006, for changes that aren’t deployed yet.</td></tr>
+<tr><td><code>nur ui test</code></td><td>Typecheck plus component tests.</td></tr>
+<tr><td><code>nur ui build</code></td><td>Nix build of the static Storybook, exactly as the cluster serves it; prints the store path.</td></tr>
+<tr><td><code>nur ui hash</code></td><td>Recompute <code>npmDepsHash</code> in <code>modules/kubernetes/pkgs/dashboard-ui.nix</code> after <code>package-lock.json</code> changes.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The inbox review app is a Windmill full-code app at <code>u/duck/inbox_review</code>, built from dashboard-ui. It sits outside the <code>f/</code> tree that the windmill-sync hook manages, so <code>nur switch k8s</code> doesn’t deploy it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur inbox dev [--no-open]</code></td><td>Local dev server on http://localhost:4567 (opens a browser with <code>xdg-open</code> unless <code>--no-open</code>). Backend calls run on the real Windmill.</td></tr>
+<tr><td><code>nur inbox push</code></td><td>Bundle shared <code>f/lib</code> modules into the backend and push the app to Windmill.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both reinstall the app’s copy of dashboard-ui first, so component changes are picked up.</p>
+<h2 id="host-maintenance"><a class="header" href="#host-maintenance">Host maintenance</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nur claude drift [--host h]</code></td><td>Claude Code allow rules in <code>~/.claude/settings.json</code> that the shared list in <code>features/claude.nix</code> doesn’t manage: candidates to promote, or one-offs to delete. Secret-looking assignments are masked.</td></tr>
+<tr><td><code>nur claude prune [--host h] [--apply]</code></td><td>List one-off allow rules (exact Bash commands, <code>/nix/store</code> hashes, <code>/tmp</code> or scratchpad paths). <code>--apply</code> removes them after backing up <code>settings.json</code>. Shared rules are never removed.</td></tr>
+<tr><td><code>nur vscode drift [--host h]</code></td><td>VS Code settings that don’t match Nix: <code>unmanaged</code> keys exist only in <code>settings.json</code>; <code>changed</code> keys were edited in the UI and get reset on the next switch.</td></tr>
+<tr><td><code>nur show-ports</code></td><td><code>netstat -ltnp</code></td></tr>
+<tr><td><code>nur apply-git-hooks</code></td><td>Point <code>core.hooksPath</code> at <code>.githooks/</code>. No hooks are committed yet.</td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../docs/architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../docs/secrets.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../docs/architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../docs/secrets.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

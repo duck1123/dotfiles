@@ -1,0 +1,2980 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Host options - Dotfiles</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-f398b6a7.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-35abb00c.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Dotfiles</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/duck1123/dotfiles" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="host-options"><a class="header" href="#host-options">Host options</a></h1>
+<p>The <code>host</code> option every NixOS and home-manager module sees. Hosts set it in
+<code>hosts/&lt;hostname&gt;.nix</code>; features appear here as <code>host.features.&lt;name&gt;</code>.</p>
+<h2 id="host"><a class="header" href="#host">host</a></h2>
+<p>Info about a host</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostandroid"><a class="header" href="#hostandroid">host.android</a></h2>
+<p>Android configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostandroidenable"><a class="header" href="#hostandroidenable">host.android.enable</a></h2>
+<p>Enable android configuration</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironments"><a class="header" href="#hostenvironments">host.environments</a></h2>
+<p>Desktop environments: the primary one plus those built as specialisations</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsbigscreen"><a class="header" href="#hostenvironmentsbigscreen">host.environments.bigscreen</a></h2>
+<p>KDE Plasma Bigscreen (TV / couch) environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsbigscreenenable"><a class="header" href="#hostenvironmentsbigscreenenable">host.environments.bigscreen.enable</a></h2>
+<p>Build a specialisation for the KDE Plasma Bigscreen (TV / couch) environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsbudgie"><a class="header" href="#hostenvironmentsbudgie">host.environments.budgie</a></h2>
+<p>budgie environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsbudgieenable"><a class="header" href="#hostenvironmentsbudgieenable">host.environments.budgie.enable</a></h2>
+<p>Build a specialisation for the budgie environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentscosmic"><a class="header" href="#hostenvironmentscosmic">host.environments.cosmic</a></h2>
+<p>COSMIC desktop environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentscosmicenable"><a class="header" href="#hostenvironmentscosmicenable">host.environments.cosmic.enable</a></h2>
+<p>Build a specialisation for the COSMIC desktop environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsgnome"><a class="header" href="#hostenvironmentsgnome">host.environments.gnome</a></h2>
+<p>gnome environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsgnomeenable"><a class="header" href="#hostenvironmentsgnomeenable">host.environments.gnome.enable</a></h2>
+<p>Build a specialisation for the gnome environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsheadless"><a class="header" href="#hostenvironmentsheadless">host.environments.headless</a></h2>
+<p>text-only console environment (no display manager or desktop) configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsheadlessenable"><a class="header" href="#hostenvironmentsheadlessenable">host.environments.headless.enable</a></h2>
+<p>Build a specialisation for the text-only console environment (no display manager or desktop)</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentshyprland"><a class="header" href="#hostenvironmentshyprland">host.environments.hyprland</a></h2>
+<p>hyprland environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentshyprlandenable"><a class="header" href="#hostenvironmentshyprlandenable">host.environments.hyprland.enable</a></h2>
+<p>Build a specialisation for the hyprland environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsi3"><a class="header" href="#hostenvironmentsi3">host.environments.i3</a></h2>
+<p>i3 environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsi3enable"><a class="header" href="#hostenvironmentsi3enable">host.environments.i3.enable</a></h2>
+<p>Build a specialisation for the i3 environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsniri"><a class="header" href="#hostenvironmentsniri">host.environments.niri</a></h2>
+<p>niri environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsnirienable"><a class="header" href="#hostenvironmentsnirienable">host.environments.niri.enable</a></h2>
+<p>Build a specialisation for the niri environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsplasma6"><a class="header" href="#hostenvironmentsplasma6">host.environments.plasma6</a></h2>
+<p>plasma6 environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsplasma6enable"><a class="header" href="#hostenvironmentsplasma6enable">host.environments.plasma6.enable</a></h2>
+<p>Build a specialisation for the plasma6 environment</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostenvironmentsprimary"><a class="header" href="#hostenvironmentsprimary">host.environments.primary</a></h2>
+<p>Environment the host boots into by default. Every other enabled
+environment becomes a specialisation.</p>
+<p><em>Type:</em>
+null or one of “bigscreen”, “budgie”, “cosmic”, “gnome”, “headless”, “hyprland”, “i3”, “niri”, “plasma6”</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatures"><a class="header" href="#hostfeatures">host.features</a></h2>
+<p>Feature flags for the host</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbackups"><a class="header" href="#hostfeaturesbackups">host.features.backups</a></h2>
+<p>backups feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbackupsenable"><a class="header" href="#hostfeaturesbackupsenable">host.features.backups.enable</a></h2>
+<p>Enable backups feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbase"><a class="header" href="#hostfeaturesbase">host.features.base</a></h2>
+<p>base feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbaseenable"><a class="header" href="#hostfeaturesbaseenable">host.features.base.enable</a></h2>
+<p>Enable base feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbattery"><a class="header" href="#hostfeaturesbattery">host.features.battery</a></h2>
+<p>battery feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbatteryenable"><a class="header" href="#hostfeaturesbatteryenable">host.features.battery.enable</a></h2>
+<p>Enable battery feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbitcoin"><a class="header" href="#hostfeaturesbitcoin">host.features.bitcoin</a></h2>
+<p>bitcoin feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbitcoinenable"><a class="header" href="#hostfeaturesbitcoinenable">host.features.bitcoin.enable</a></h2>
+<p>Enable bitcoin feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbluetooth"><a class="header" href="#hostfeaturesbluetooth">host.features.bluetooth</a></h2>
+<p>bluetooth feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesbluetoothenable"><a class="header" href="#hostfeaturesbluetoothenable">host.features.bluetooth.enable</a></h2>
+<p>Enable bluetooth feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureschat"><a class="header" href="#hostfeatureschat">host.features.chat</a></h2>
+<p>chat feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureschatenable"><a class="header" href="#hostfeatureschatenable">host.features.chat.enable</a></h2>
+<p>Enable chat feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaude"><a class="header" href="#hostfeaturesclaude">host.features.claude</a></h2>
+<p>Claude Code with declaratively managed MCP servers configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaudeenable"><a class="header" href="#hostfeaturesclaudeenable">host.features.claude.enable</a></h2>
+<p>Enable Claude Code with declaratively managed MCP servers</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaudeallow"><a class="header" href="#hostfeaturesclaudeallow">host.features.claude.allow</a></h2>
+<p>Host-specific Claude Code permission rules, added to the shared ones
+in features/claude.nix.</p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaudegortexenable"><a class="header" href="#hostfeaturesclaudegortexenable">host.features.claude.gortex.enable</a></h2>
+<p>Whether to enable the Gortex code-intelligence daemon and MCP server (gortex.dev).</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaudegortexhooksenable"><a class="header" href="#hostfeaturesclaudegortexhooksenable">host.features.claude.gortex.hooks.enable</a></h2>
+<p>Whether to enable Gortex’s Claude Code hooks.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaudegortexhooksmode"><a class="header" href="#hostfeaturesclaudegortexhooksmode">host.features.claude.gortex.hooks.mode</a></h2>
+<p>Hook posture (<code>gortex install --hook-mode</code>). <code>deny</code> redirects
+Grep/Glob/Read of indexed source to the graph; <code>enrich</code> never
+denies and appends graph context instead.</p>
+<p><em>Type:</em>
+one of “deny”, “enrich”, “consult-unlock”, “nudge”</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"nudge"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclaudegortexskillsenable"><a class="header" href="#hostfeaturesclaudegortexskillsenable">host.features.claude.gortex.skills.enable</a></h2>
+<p>Whether to enable Gortex’s Claude Code skills and subagents.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclojure"><a class="header" href="#hostfeaturesclojure">host.features.clojure</a></h2>
+<p>clojure feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesclojureenable"><a class="header" href="#hostfeaturesclojureenable">host.features.clojure.enable</a></h2>
+<p>Enable clojure feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescommon"><a class="header" href="#hostfeaturescommon">host.features.common</a></h2>
+<p>common feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescommonenable"><a class="header" href="#hostfeaturescommonenable">host.features.common.enable</a></h2>
+<p>Enable common feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forge"><a class="header" href="#hostfeaturescrystal-forge">host.features.crystal-forge</a></h2>
+<p>Crystal Forge (NixOS fleet monitoring, compliance and build system) configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgeenable"><a class="header" href="#hostfeaturescrystal-forgeenable">host.features.crystal-forge.enable</a></h2>
+<p>Enable Crystal Forge (NixOS fleet monitoring, compliance and build system)</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgeagentenable"><a class="header" href="#hostfeaturescrystal-forgeagentenable">host.features.crystal-forge.agent.enable</a></h2>
+<p>Run the Crystal Forge agent, which reports this host’s state to the
+server. The server won’t queue a build for any system whose config
+doesn’t enable an agent (a global, non-configurable policy). On
+first start it generates /var/lib/crystal-forge-agent/agent.key;
+register agent.pub’s contents for this system in the UI. The agent
+can deploy, but only when the server asks, and systems default to
+the <code>manual</code> deployment policy.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgebuilderenable"><a class="header" href="#hostfeaturescrystal-forgebuilderenable">host.features.crystal-forge.builder.enable</a></h2>
+<p>Whether to enable a Crystal Forge builder in API mode. It needs no database; on first
+start it generates /var/lib/crystal-forge/builder-api.key and logs the
+public key, which has to be registered in the server’s UI
+.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgeport"><a class="header" href="#hostfeaturescrystal-forgeport">host.features.crystal-forge.port</a></h2>
+<p>Port the server listens on.</p>
+<p><em>Type:</em>
+16 bit unsigned integer; between 0 and 65535 (both inclusive)</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">3000
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgeserverenable"><a class="header" href="#hostfeaturescrystal-forgeserverenable">host.features.crystal-forge.server.enable</a></h2>
+<p>Whether to enable the Crystal Forge server: API and web UI, flake watching, evaluation,
+and the hardening and config-inspector workers, with a local PostgreSQL
+.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgeserverhost"><a class="header" href="#hostfeaturescrystal-forgeserverhost">host.features.crystal-forge.serverHost</a></h2>
+<p>Server address agents connect to.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"192.168.0.25"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturescrystal-forgeserverurl"><a class="header" href="#hostfeaturescrystal-forgeserverurl">host.features.crystal-forge.serverUrl</a></h2>
+<p>Server URL a builder connects to.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"https://crystal-forge.home.kronkltd.net"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdbt"><a class="header" href="#hostfeaturesdbt">host.features.dbt</a></h2>
+<p>dbt feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdbtenable"><a class="header" href="#hostfeaturesdbtenable">host.features.dbt.enable</a></h2>
+<p>Enable dbt feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdeveloper"><a class="header" href="#hostfeaturesdeveloper">host.features.developer</a></h2>
+<p>developer feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdeveloperenable"><a class="header" href="#hostfeaturesdeveloperenable">host.features.developer.enable</a></h2>
+<p>Enable developer feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdms"><a class="header" href="#hostfeaturesdms">host.features.dms</a></h2>
+<p>Dux Modular Shell (DMS) bar, a drop-in alternative to wayle configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdmsenable"><a class="header" href="#hostfeaturesdmsenable">host.features.dms.enable</a></h2>
+<p>Enable Dux Modular Shell (DMS) bar, a drop-in alternative to wayle</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdocker"><a class="header" href="#hostfeaturesdocker">host.features.docker</a></h2>
+<p>docker feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdockerenable"><a class="header" href="#hostfeaturesdockerenable">host.features.docker.enable</a></h2>
+<p>Enable docker feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdocumentation"><a class="header" href="#hostfeaturesdocumentation">host.features.documentation</a></h2>
+<p>Documentation tooling: the Doccupine CLI for MDX docs sites configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesdocumentationenable"><a class="header" href="#hostfeaturesdocumentationenable">host.features.documentation.enable</a></h2>
+<p>Enable Documentation tooling: the Doccupine CLI for MDX docs sites</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesemacs"><a class="header" href="#hostfeaturesemacs">host.features.emacs</a></h2>
+<p>Emacs configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesemacsenable"><a class="header" href="#hostfeaturesemacsenable">host.features.emacs.enable</a></h2>
+<p>Enable Emacs</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesemacsparts"><a class="header" href="#hostfeaturesemacsparts">host.features.emacs.parts</a></h2>
+<p>Per-host overrides for <code>programs.emacs.parts.&lt;name&gt;.enable</code>. Parts are
+defined in features/emacs.nix (and by other features, e.g. clojure);
+their elisp lives in resources/emacs/.</p>
+<p><em>Type:</em>
+attribute set of boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  org-roam = false;
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesemail"><a class="header" href="#hostfeaturesemail">host.features.email</a></h2>
+<p>email feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesemailenable"><a class="header" href="#hostfeaturesemailenable">host.features.email.enable</a></h2>
+<p>Enable email feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesfirefox"><a class="header" href="#hostfeaturesfirefox">host.features.firefox</a></h2>
+<p>firefox feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesfirefoxenable"><a class="header" href="#hostfeaturesfirefoxenable">host.features.firefox.enable</a></h2>
+<p>Enable firefox feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesflipper"><a class="header" href="#hostfeaturesflipper">host.features.flipper</a></h2>
+<p>flipper feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesflipperenable"><a class="header" href="#hostfeaturesflipperenable">host.features.flipper.enable</a></h2>
+<p>Enable flipper feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesfont"><a class="header" href="#hostfeaturesfont">host.features.font</a></h2>
+<p>font feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesfontenable"><a class="header" href="#hostfeaturesfontenable">host.features.font.enable</a></h2>
+<p>Enable font feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesgaming"><a class="header" href="#hostfeaturesgaming">host.features.gaming</a></h2>
+<p>gaming feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesgamingenable"><a class="header" href="#hostfeaturesgamingenable">host.features.gaming.enable</a></h2>
+<p>Enable gaming feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesgit"><a class="header" href="#hostfeaturesgit">host.features.git</a></h2>
+<p>git feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesgitenable"><a class="header" href="#hostfeaturesgitenable">host.features.git.enable</a></h2>
+<p>Enable git feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesglances"><a class="header" href="#hostfeaturesglances">host.features.glances</a></h2>
+<p>glances feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesglancesenable"><a class="header" href="#hostfeaturesglancesenable">host.features.glances.enable</a></h2>
+<p>Enable glances feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesgnome"><a class="header" href="#hostfeaturesgnome">host.features.gnome</a></h2>
+<p>gnome feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesgnomeenable"><a class="header" href="#hostfeaturesgnomeenable">host.features.gnome.enable</a></h2>
+<p>Enable gnome feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprland"><a class="header" href="#hostfeatureshyprland">host.features.hyprland</a></h2>
+<p>hyprland feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprlandenable"><a class="header" href="#hostfeatureshyprlandenable">host.features.hyprland.enable</a></h2>
+<p>Enable hyprland feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprlandmonitor"><a class="header" href="#hostfeatureshyprlandmonitor">host.features.hyprland.monitor</a></h2>
+<p>Monitor layout for hyprland</p>
+<p><em>Type:</em>
+list of (submodule)</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprlandmonitormode"><a class="header" href="#hostfeatureshyprlandmonitormode">host.features.hyprland.monitor.*.mode</a></h2>
+<p>The monitor resolution/refresh mode (e.g. 1920x1080)</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprlandmonitoroutput"><a class="header" href="#hostfeatureshyprlandmonitoroutput">host.features.hyprland.monitor.*.output</a></h2>
+<p>The monitor output name (e.g. HDMI-A-1, DP-3)</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprlandmonitorposition"><a class="header" href="#hostfeatureshyprlandmonitorposition">host.features.hyprland.monitor.*.position</a></h2>
+<p>The monitor position (e.g. 0x0)</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureshyprlandmonitorscale"><a class="header" href="#hostfeatureshyprlandmonitorscale">host.features.hyprland.monitor.*.scale</a></h2>
+<p>The monitor scale factor</p>
+<p><em>Type:</em>
+positive integer or floating point number, meaning &gt;0</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">1
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesi3"><a class="header" href="#hostfeaturesi3">host.features.i3</a></h2>
+<p>i3 feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesi3enable"><a class="header" href="#hostfeaturesi3enable">host.features.i3.enable</a></h2>
+<p>Enable i3 feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesjava"><a class="header" href="#hostfeaturesjava">host.features.java</a></h2>
+<p>java feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesjavaenable"><a class="header" href="#hostfeaturesjavaenable">host.features.java.enable</a></h2>
+<p>Enable java feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesjujutsu"><a class="header" href="#hostfeaturesjujutsu">host.features.jujutsu</a></h2>
+<p>jujutsu feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesjujutsuenable"><a class="header" href="#hostfeaturesjujutsuenable">host.features.jujutsu.enable</a></h2>
+<p>Enable jujutsu feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetes"><a class="header" href="#hostfeatureskubernetes">host.features.kubernetes</a></h2>
+<p>Kubernetes configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesargocd"><a class="header" href="#hostfeatureskubernetesargocd">host.features.kubernetes.argocd</a></h2>
+<p>ArgoCD install via k3s auto-deploy manifests configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesargocdenable"><a class="header" href="#hostfeatureskubernetesargocdenable">host.features.kubernetes.argocd.enable</a></h2>
+<p>Enable ArgoCD install via k3s auto-deploy manifests</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesclient"><a class="header" href="#hostfeatureskubernetesclient">host.features.kubernetes.client</a></h2>
+<p>kubernetes client configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesclientenable"><a class="header" href="#hostfeatureskubernetesclientenable">host.features.kubernetes.client.enable</a></h2>
+<p>Enable kubernetes client</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesclusterinit"><a class="header" href="#hostfeatureskubernetesclusterinit">host.features.kubernetes.clusterInit</a></h2>
+<p>Initialize a new HA embedded-etcd cluster (passes –cluster-init to k3s). Enable on exactly one server per cluster. Incompatible with serverAddr — this node becomes the bootstrap server that others join.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetescontrolplane"><a class="header" href="#hostfeatureskubernetescontrolplane">host.features.kubernetes.controlPlane</a></h2>
+<p>Join an existing cluster as a control plane (server) node rather than a worker agent. Requires serverAddr and token/tokenFile. The first server in the cluster must have clusterInit = true.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesdualstack"><a class="header" href="#hostfeatureskubernetesdualstack">host.features.kubernetes.dualStack</a></h2>
+<p>IPv6 dual-stack networking configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesdualstackenable"><a class="header" href="#hostfeatureskubernetesdualstackenable">host.features.kubernetes.dualStack.enable</a></h2>
+<p>Enable IPv6 dual-stack networking</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesextrak3sflags"><a class="header" href="#hostfeatureskubernetesextrak3sflags">host.features.kubernetes.extraK3sFlags</a></h2>
+<p>Extra k3s CLI flags appended after the defaults. For dual-stack, you often need a
+host IPv6 address on some interface; if k3s fails with “no IPv6 address was found on node”,
+enable IPv6 on the NIC or set e.g. “–node-ip=192.168.0.1,2001:db8:…” here (see k3s dual-stack docs).</p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesgpu"><a class="header" href="#hostfeatureskubernetesgpu">host.features.kubernetes.gpu</a></h2>
+<p>Enable GPU support for Kubernetes pods (amd or nvidia)</p>
+<p><em>Type:</em>
+null or one of “amd”, “nvidia”</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesserver"><a class="header" href="#hostfeatureskubernetesserver">host.features.kubernetes.server</a></h2>
+<p>kubernetes server configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesserverenable"><a class="header" href="#hostfeatureskubernetesserverenable">host.features.kubernetes.server.enable</a></h2>
+<p>Enable kubernetes server</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetesserveraddr"><a class="header" href="#hostfeatureskubernetesserveraddr">host.features.kubernetes.serverAddr</a></h2>
+<p>Server address (hostname or IP) for joining an existing k3s cluster</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetestoken"><a class="header" href="#hostfeatureskubernetestoken">host.features.kubernetes.token</a></h2>
+<p>Token for joining an existing k3s cluster as an agent (plain text, not recommended)</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureskubernetestokenfile"><a class="header" href="#hostfeatureskubernetestokenfile">host.features.kubernetes.tokenFile</a></h2>
+<p>Path to sops-encrypted secrets file containing k3s_token key</p>
+<p><em>Type:</em>
+null or absolute path</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">/nix/store/9hddv5dx0aj9a3y89fqrdpskrv5dswf8-source/secrets/k3s-token.yaml
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureslogitech"><a class="header" href="#hostfeatureslogitech">host.features.logitech</a></h2>
+<p>logitech feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureslogitechenable"><a class="header" href="#hostfeatureslogitechenable">host.features.logitech.enable</a></h2>
+<p>Enable logitech feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmedia"><a class="header" href="#hostfeaturesmedia">host.features.media</a></h2>
+<p>Media configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmediaenable"><a class="header" href="#hostfeaturesmediaenable">host.features.media.enable</a></h2>
+<p>Enable media feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmediaserver"><a class="header" href="#hostfeaturesmediaserver">host.features.media.server</a></h2>
+<p>Media server configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmediaserverenable"><a class="header" href="#hostfeaturesmediaserverenable">host.features.media.server.enable</a></h2>
+<p>Enable media server</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmediacheck"><a class="header" href="#hostfeaturesmediacheck">host.features.mediacheck</a></h2>
+<p>Full-decode integrity checks of the NAS media library, reported to Windmill configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmediacheckenable"><a class="header" href="#hostfeaturesmediacheckenable">host.features.mediacheck.enable</a></h2>
+<p>Enable Full-decode integrity checks of the NAS media library, reported to Windmill</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmediachecklibraries"><a class="header" href="#hostfeaturesmediachecklibraries">host.features.mediacheck.libraries</a></h2>
+<p>Library name (as f/mediacheck/checker knows it) to its mount point on this host.</p>
+<p><em>Type:</em>
+attribute set of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{
+  movies = "/mnt/movies";
+  tv = "/mnt/tv";
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmo2"><a class="header" href="#hostfeaturesmo2">host.features.mo2</a></h2>
+<p>Mod Organizer 2 for Steam games, running in each game’s Proton prefix (installed by MO2-LINT) configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmo2enable"><a class="header" href="#hostfeaturesmo2enable">host.features.mo2.enable</a></h2>
+<p>Enable Mod Organizer 2 for Steam games, running in each game’s Proton prefix (installed by MO2-LINT)</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmusic"><a class="header" href="#hostfeaturesmusic">host.features.music</a></h2>
+<p>music feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesmusicenable"><a class="header" href="#hostfeaturesmusicenable">host.features.music.enable</a></h2>
+<p>Enable music feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnetwork"><a class="header" href="#hostfeaturesnetwork">host.features.network</a></h2>
+<p>network feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnetworkenable"><a class="header" href="#hostfeaturesnetworkenable">host.features.network.enable</a></h2>
+<p>Enable network feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnfs"><a class="header" href="#hostfeaturesnfs">host.features.nfs</a></h2>
+<p>nfs feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnfsenable"><a class="header" href="#hostfeaturesnfsenable">host.features.nfs.enable</a></h2>
+<p>Enable nfs feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnix"><a class="header" href="#hostfeaturesnix">host.features.nix</a></h2>
+<p>nix feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixenable"><a class="header" href="#hostfeaturesnixenable">host.features.nix.enable</a></h2>
+<p>Enable nix feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixatticpush"><a class="header" href="#hostfeaturesnixatticpush">host.features.nix.atticPush</a></h2>
+<p>automatic push-on-build to the Attic cache configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixatticpushenable"><a class="header" href="#hostfeaturesnixatticpushenable">host.features.nix.atticPush.enable</a></h2>
+<p>Enable automatic push-on-build to the Attic cache</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixcachixpush"><a class="header" href="#hostfeaturesnixcachixpush">host.features.nix.cachixPush</a></h2>
+<p>automatic push-on-build to duck1123.cachix.org (needs atticPush) configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixcachixpushenable"><a class="header" href="#hostfeaturesnixcachixpushenable">host.features.nix.cachixPush.enable</a></h2>
+<p>Enable automatic push-on-build to duck1123.cachix.org (needs atticPush)</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixsubstituters"><a class="header" href="#hostfeaturesnixsubstituters">host.features.nix.substituters</a></h2>
+<p>Nix binary cache substituter URLs for this host</p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[
+  "https://cache.nixos.org"
+  "https://duck1123.cachix.org"
+  "https://hyprland.cachix.org"
+  "https://nix-community.cachix.org"
+  "https://attic.home.kronkltd.net/nixos"
+]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnixtrustedpublickeys"><a class="header" href="#hostfeaturesnixtrustedpublickeys">host.features.nix.trustedPublicKeys</a></h2>
+<p>Trusted public keys matching <code>substituters</code></p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[
+  "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+  "duck1123.cachix.org-1:Cj3r3BH7Xuy0zFWy8V/VIB3F7+Gi1m9HB302E9UGV3E="
+  "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+  "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+  "nixos:/5T+7JIEApx8OL/j4HhK1koV6jMPu3rZV098GsuBAi4="
+]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnostr"><a class="header" href="#hostfeaturesnostr">host.features.nostr</a></h2>
+<p>nostr feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnostrenable"><a class="header" href="#hostfeaturesnostrenable">host.features.nostr.enable</a></h2>
+<p>Enable nostr feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnushell"><a class="header" href="#hostfeaturesnushell">host.features.nushell</a></h2>
+<p>nushell feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesnushellenable"><a class="header" href="#hostfeaturesnushellenable">host.features.nushell.enable</a></h2>
+<p>Enable nushell feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesobsidian"><a class="header" href="#hostfeaturesobsidian">host.features.obsidian</a></h2>
+<p>obsidian feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesobsidianenable"><a class="header" href="#hostfeaturesobsidianenable">host.features.obsidian.enable</a></h2>
+<p>Enable obsidian feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesoffice"><a class="header" href="#hostfeaturesoffice">host.features.office</a></h2>
+<p>office feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesofficeenable"><a class="header" href="#hostfeaturesofficeenable">host.features.office.enable</a></h2>
+<p>Enable office feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespictures"><a class="header" href="#hostfeaturespictures">host.features.pictures</a></h2>
+<p>pictures feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespicturesenable"><a class="header" href="#hostfeaturespicturesenable">host.features.pictures.enable</a></h2>
+<p>Enable pictures feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespolaris"><a class="header" href="#hostfeaturespolaris">host.features.polaris</a></h2>
+<p>Polaris game streaming (a Sunshine fork) and the Moonlight client configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespolarisenable"><a class="header" href="#hostfeaturespolarisenable">host.features.polaris.enable</a></h2>
+<p>Enable Polaris game streaming (a Sunshine fork) and the Moonlight client</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespolarisclientenable"><a class="header" href="#hostfeaturespolarisclientenable">host.features.polaris.client.enable</a></h2>
+<p>Whether to enable Moonlight, to stream from a Polaris host. Pair it by entering the PIN
+it shows under Devices → Manual PIN in the host’s web console
+.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespolarisserverenable"><a class="header" href="#hostfeaturespolarisserverenable">host.features.polaris.server.enable</a></h2>
+<p>Whether to enable the Polaris stream host. It runs as user services in the graphical
+session (a headless gamescope plus a private ScreenCast portal), so
+the host has to be logged in. Set up an account and pair clients in
+the web console at https://localhost:47990
+.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespython"><a class="header" href="#hostfeaturespython">host.features.python</a></h2>
+<p>python feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturespythonenable"><a class="header" href="#hostfeaturespythonenable">host.features.python.enable</a></h2>
+<p>Enable python feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesradio"><a class="header" href="#hostfeaturesradio">host.features.radio</a></h2>
+<p>radio feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesradioenable"><a class="header" href="#hostfeaturesradioenable">host.features.radio.enable</a></h2>
+<p>Enable radio feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessamba"><a class="header" href="#hostfeaturessamba">host.features.samba</a></h2>
+<p>Samba support configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessambaenable"><a class="header" href="#hostfeaturessambaenable">host.features.samba.enable</a></h2>
+<p>Enable Samba support</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessddm"><a class="header" href="#hostfeaturessddm">host.features.sddm</a></h2>
+<p>sddm feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessddmenable"><a class="header" href="#hostfeaturessddmenable">host.features.sddm.enable</a></h2>
+<p>Enable sddm feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4"><a class="header" href="#hostfeaturessims4">host.features.sims4</a></h2>
+<p>Sims 4 saves and mods: the <code>sims</code> Nushell commands (nushell/modules/sims_module.nu) and the simsnix framework (modules/sims4/_simsnix) configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4enable"><a class="header" href="#hostfeaturessims4enable">host.features.sims4.enable</a></h2>
+<p>Enable Sims 4 saves and mods: the <code>sims</code> Nushell commands (nushell/modules/sims_module.nu) and the simsnix framework (modules/sims4/_simsnix)</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4backupdir"><a class="header" href="#hostfeaturessims4backupdir">host.features.sims4.backupDir</a></h2>
+<p>Where <code>sims save backup</code> writes backups. Keep it on the same filesystem as the instances so Mods snapshots can hardlink.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"~/.local/share/simsnix/saves"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4blobdir"><a class="header" href="#hostfeaturessims4blobdir">host.features.sims4.blobDir</a></h2>
+<p>Mod files by SHA-256. Must be on the same filesystem as the instances so they can be hardlinked into Mods/.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"~/.local/share/simsnix/blobs"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4datadir"><a class="header" href="#hostfeaturessims4datadir">host.features.sims4.dataDir</a></h2>
+<p>The private catalog and config (a checkout of the private repo’s <code>sims4/</code>). Read in place by <code>sims</code>; never imported by this flake.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"~/projects/dotfiles-private/sims4"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4defaultinstance"><a class="header" href="#hostfeaturessims4defaultinstance">host.features.sims4.defaultInstance</a></h2>
+<p>Instance used when a command isn’t given –instance.</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4inbox"><a class="header" href="#hostfeaturessims4inbox">host.features.sims4.inbox</a></h2>
+<p>Folder new mod downloads are dropped into for <code>sims add</code>.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"~/Downloads/sims"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4instances"><a class="header" href="#hostfeaturessims4instances">host.features.sims4.instances</a></h2>
+<p>Installs of the game, by name. Paths may start with <code>~/</code>.</p>
+<p><em>Type:</em>
+attribute set of (submodule)</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4instancesnamedocuments"><a class="header" href="#hostfeaturessims4instancesnamedocuments">host.features.sims4.instances.&lt;name&gt;.documents</a></h2>
+<p>The instance’s <code>Documents/Electronic Arts/The Sims 4</code> folder (inside its Wine prefix).</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4instancesnamegamedir"><a class="header" href="#hostfeaturessims4instancesnamegamedir">host.features.sims4.instances.&lt;name&gt;.gameDir</a></h2>
+<p>The instance’s install folder, holding <code>Game/</code> and <code>Data/</code>.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessims4statedir"><a class="header" href="#hostfeaturessims4statedir">host.features.sims4.stateDir</a></h2>
+<p>Files mods write (config, settings), per instance and mod, hardlinked into Mods/ while the mod is enabled.</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"~/.local/share/simsnix/state"
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessleep"><a class="header" href="#hostfeaturessleep">host.features.sleep</a></h2>
+<p>sleep feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessleepenable"><a class="header" href="#hostfeaturessleepenable">host.features.sleep.enable</a></h2>
+<p>Enable sleep feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessound"><a class="header" href="#hostfeaturessound">host.features.sound</a></h2>
+<p>sound feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessoundenable"><a class="header" href="#hostfeaturessoundenable">host.features.sound.enable</a></h2>
+<p>Enable sound feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesssh"><a class="header" href="#hostfeaturesssh">host.features.ssh</a></h2>
+<p>ssh feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessshenable"><a class="header" href="#hostfeaturessshenable">host.features.ssh.enable</a></h2>
+<p>Enable ssh feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesstarship"><a class="header" href="#hostfeaturesstarship">host.features.starship</a></h2>
+<p>starship feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesstarshipenable"><a class="header" href="#hostfeaturesstarshipenable">host.features.starship.enable</a></h2>
+<p>Enable starship feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesstylix"><a class="header" href="#hostfeaturesstylix">host.features.stylix</a></h2>
+<p>stylix feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesstylixenable"><a class="header" href="#hostfeaturesstylixenable">host.features.stylix.enable</a></h2>
+<p>Enable stylix feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthing"><a class="header" href="#hostfeaturessyncthing">host.features.syncthing</a></h2>
+<p>syncthing configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingenable"><a class="header" href="#hostfeaturessyncthingenable">host.features.syncthing.enable</a></h2>
+<p>Enable syncthing</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingshares"><a class="header" href="#hostfeaturessyncthingshares">host.features.syncthing.shares</a></h2>
+<p>Syncthing shares configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharescamera"><a class="header" href="#hostfeaturessyncthingsharescamera">host.features.syncthing.shares.camera</a></h2>
+<p>Share configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharescameraenable"><a class="header" href="#hostfeaturessyncthingsharescameraenable">host.features.syncthing.shares.camera.enable</a></h2>
+<p>Enable this share</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharescamerapath"><a class="header" href="#hostfeaturessyncthingsharescamerapath">host.features.syncthing.shares.camera.path</a></h2>
+<p>Path for this share (uses default from shares config if not set)</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingshareskeepass"><a class="header" href="#hostfeaturessyncthingshareskeepass">host.features.syncthing.shares.keepass</a></h2>
+<p>Share configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingshareskeepassenable"><a class="header" href="#hostfeaturessyncthingshareskeepassenable">host.features.syncthing.shares.keepass.enable</a></h2>
+<p>Enable this share</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingshareskeepasspath"><a class="header" href="#hostfeaturessyncthingshareskeepasspath">host.features.syncthing.shares.keepass.path</a></h2>
+<p>Path for this share (uses default from shares config if not set)</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharesorg-roam"><a class="header" href="#hostfeaturessyncthingsharesorg-roam">host.features.syncthing.shares.org-roam</a></h2>
+<p>Share configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharesorg-roamenable"><a class="header" href="#hostfeaturessyncthingsharesorg-roamenable">host.features.syncthing.shares.org-roam.enable</a></h2>
+<p>Enable this share</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharesorg-roampath"><a class="header" href="#hostfeaturessyncthingsharesorg-roampath">host.features.syncthing.shares.org-roam.path</a></h2>
+<p>Path for this share (uses default from shares config if not set)</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharesrenpy"><a class="header" href="#hostfeaturessyncthingsharesrenpy">host.features.syncthing.shares.renpy</a></h2>
+<p>Share configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharesrenpyenable"><a class="header" href="#hostfeaturessyncthingsharesrenpyenable">host.features.syncthing.shares.renpy.enable</a></h2>
+<p>Enable this share</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharesrenpypath"><a class="header" href="#hostfeaturessyncthingsharesrenpypath">host.features.syncthing.shares.renpy.path</a></h2>
+<p>Path for this share (uses default from shares config if not set)</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharessims4"><a class="header" href="#hostfeaturessyncthingsharessims4">host.features.syncthing.shares.sims4</a></h2>
+<p>Share configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharessims4enable"><a class="header" href="#hostfeaturessyncthingsharessims4enable">host.features.syncthing.shares.sims4.enable</a></h2>
+<p>Enable this share</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturessyncthingsharessims4path"><a class="header" href="#hostfeaturessyncthingsharessims4path">host.features.syncthing.shares.sims4.path</a></h2>
+<p>Path for this share (uses default from shares config if not set)</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturestailscale"><a class="header" href="#hostfeaturestailscale">host.features.tailscale</a></h2>
+<p>Tailscale feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturestailscaleenable"><a class="header" href="#hostfeaturestailscaleenable">host.features.tailscale.enable</a></h2>
+<p>Enable Tailscale feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturestailscaleacceptroutes"><a class="header" href="#hostfeaturestailscaleacceptroutes">host.features.tailscale.acceptRoutes</a></h2>
+<p>Use subnet routes advertised by other nodes (–accept-routes).
+Leave off on hosts on the home LAN: tailscale’s routing table wins
+over the main one, so nasnix’s 192.168.0.0/24 route would send LAN
+traffic (k3s’s flannel VXLAN included) into the tunnel.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturestailscaleadvertiseroutes"><a class="header" href="#hostfeaturestailscaleadvertiseroutes">host.features.tailscale.advertiseRoutes</a></h2>
+<p>CIDR subnets to advertise into the Tailnet as subnet routes.
+When non-empty, enables IP forwarding and passes –advertise-routes to tailscale up.
+Routes still require approval in the Tailscale admin console.</p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturestouch"><a class="header" href="#hostfeaturestouch">host.features.touch</a></h2>
+<p>touch feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturestouchenable"><a class="header" href="#hostfeaturestouchenable">host.features.touch.enable</a></h2>
+<p>Enable touch feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvim"><a class="header" href="#hostfeaturesvim">host.features.vim</a></h2>
+<p>vim feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvimenable"><a class="header" href="#hostfeaturesvimenable">host.features.vim.enable</a></h2>
+<p>Enable vim feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvirtualization"><a class="header" href="#hostfeaturesvirtualization">host.features.virtualization</a></h2>
+<p>virtualization feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvirtualizationenable"><a class="header" href="#hostfeaturesvirtualizationenable">host.features.virtualization.enable</a></h2>
+<p>Enable virtualization feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvpn"><a class="header" href="#hostfeaturesvpn">host.features.vpn</a></h2>
+<p>vpn feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvpnenable"><a class="header" href="#hostfeaturesvpnenable">host.features.vpn.enable</a></h2>
+<p>Enable vpn feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvr"><a class="header" href="#hostfeaturesvr">host.features.vr</a></h2>
+<p>SteamVR / Steam Frame support configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvrenable"><a class="header" href="#hostfeaturesvrenable">host.features.vr.enable</a></h2>
+<p>Enable SteamVR / Steam Frame support</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvscode"><a class="header" href="#hostfeaturesvscode">host.features.vscode</a></h2>
+<p>vscode feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvscodeenable"><a class="header" href="#hostfeaturesvscodeenable">host.features.vscode.enable</a></h2>
+<p>Enable vscode feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesvscodesettings"><a class="header" href="#hostfeaturesvscodesettings">host.features.vscode.settings</a></h2>
+<p>Host-specific VS Code settings, merged over the shared ones in
+features/vscode.nix (host wins).</p>
+<p><em>Type:</em>
+attribute set of anything</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswaybar"><a class="header" href="#hostfeatureswaybar">host.features.waybar</a></h2>
+<p>waybar feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswaybarenable"><a class="header" href="#hostfeatureswaybarenable">host.features.waybar.enable</a></h2>
+<p>Enable waybar feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswaydroid"><a class="header" href="#hostfeatureswaydroid">host.features.waydroid</a></h2>
+<p>waydroid feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswaydroidenable"><a class="header" href="#hostfeatureswaydroidenable">host.features.waydroid.enable</a></h2>
+<p>Enable waydroid feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswayle"><a class="header" href="#hostfeatureswayle">host.features.wayle</a></h2>
+<p>wayle feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswayleenable"><a class="header" href="#hostfeatureswayleenable">host.features.wayle.enable</a></h2>
+<p>Enable wayle feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswindmill"><a class="header" href="#hostfeatureswindmill">host.features.windmill</a></h2>
+<p>windmill feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureswindmillenable"><a class="header" href="#hostfeatureswindmillenable">host.features.windmill.enable</a></h2>
+<p>Enable windmill feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesxserver"><a class="header" href="#hostfeaturesxserver">host.features.xserver</a></h2>
+<p>xserver feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeaturesxserverenable"><a class="header" href="#hostfeaturesxserverenable">host.features.xserver.enable</a></h2>
+<p>Enable xserver feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureszen-browser"><a class="header" href="#hostfeatureszen-browser">host.features.zen-browser</a></h2>
+<p>zen-browser feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureszen-browserenable"><a class="header" href="#hostfeatureszen-browserenable">host.features.zen-browser.enable</a></h2>
+<p>Enable zen-browser feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureszsh"><a class="header" href="#hostfeatureszsh">host.features.zsh</a></h2>
+<p>zsh feature configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostfeatureszshenable"><a class="header" href="#hostfeatureszshenable">host.features.zsh.enable</a></h2>
+<p>Enable zsh feature</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hosthome-manager"><a class="header" href="#hosthome-manager">host.home-manager</a></h2>
+<p>Home-manager configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hosthome-managerenable"><a class="header" href="#hosthome-managerenable">host.home-manager.enable</a></h2>
+<p>Enable home-manager configuration</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hosthome-managerembedded"><a class="header" href="#hosthome-managerembedded">host.home-manager.embedded</a></h2>
+<p>Run the host’s home-manager config inside its NixOS config (the
+home-manager NixOS module) instead of standalone, so a NixOS
+switch (<code>nur switch os</code>, or a Crystal Forge deploy) activates it
+too. The host then has no <code>homeConfigurations</code> entry. Needs
+<code>nixos.enable</code>.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hosthostname"><a class="header" href="#hosthostname">host.hostname</a></h2>
+<p>The hostname</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostid"><a class="header" href="#hostid">host.id</a></h2>
+<p>The host id</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostidentity"><a class="header" href="#hostidentity">host.identity</a></h2>
+<p>The identity configuration (name, username, email, gpgKey)</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostidentityemail"><a class="header" href="#hostidentityemail">host.identity.email</a></h2>
+<p>Email address</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostidentitygpgkey"><a class="header" href="#hostidentitygpgkey">host.identity.gpgKey</a></h2>
+<p>GPG key ID</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostidentityname"><a class="header" href="#hostidentityname">host.identity.name</a></h2>
+<p>Full name of the user</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostidentityusername"><a class="header" href="#hostidentityusername">host.identity.username</a></h2>
+<p>Username</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostlanip"><a class="header" href="#hostlanip">host.lanIp</a></h2>
+<p>Static LAN IPv4 address. When set, ssh aliases reach the host by it instead of Tailscale.</p>
+<p><em>Type:</em>
+null or string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostname"><a class="header" href="#hostname">host.name</a></h2>
+<p>The host name</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostnixos"><a class="header" href="#hostnixos">host.nixos</a></h2>
+<p>NixOS environment configuration</p>
+<p><em>Type:</em>
+submodule</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostnixosenable"><a class="header" href="#hostnixosenable">host.nixos.enable</a></h2>
+<p>Enable nixos configuration</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostpubkey"><a class="header" href="#hostpubkey">host.pubkey</a></h2>
+<p>The pubkey for this system</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">""
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+<h2 id="hostsystem"><a class="header" href="#hostsystem">host.system</a></h2>
+<p>The system architecture</p>
+<p><em>Type:</em>
+string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/duck1123/dotfiles/blob/master/modules/options/host-options.nix">modules/options/host-options.nix</a></li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../options/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../options/nixos.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../options/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../options/nixos.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

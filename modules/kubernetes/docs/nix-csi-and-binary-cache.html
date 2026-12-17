@@ -1,0 +1,289 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>nix-csi and the Self-Hosted Binary Cache - Dotfiles</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../../searchindex-f398b6a7.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../../toc-35abb00c.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Dotfiles</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/duck1123/dotfiles" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="nix-csi-and-the-self-hosted-binary-cache"><a class="header" href="#nix-csi-and-the-self-hosted-binary-cache">nix-csi and the Self-Hosted Binary Cache</a></h1>
+<h2 id="nixkube-formerly-nix-csi-is-pinned-by-rev"><a class="header" href="#nixkube-formerly-nix-csi-is-pinned-by-rev">nixkube (formerly nix-csi) is pinned by rev</a></h2>
+<p>The CSI driver behind the “no Dockerfile” pattern was renamed upstream from <code>nix-csi</code> to <a href="https://github.com/Lillecarl/nixkube">nixkube</a>. It is the <code>nixkube</code> flake input (<code>flake = false</code>), pinned to a specific commit, and consumed by <code>appTemplates/nix-csi.nix</code>. The ArgoCD app and the <code>nix-csi</code> namespace (<code>nixkube.namespace</code>) are kept. App templates use the <code>nixkube</code> CSI driver name; the old <code>nix.csi.store</code> name is still registered (<code>nixkube.node.compat</code>, on by default, deprecated upstream) and takes the same volume attributes, so it can be turned off once no running pod was mounted through it.</p>
+<p>How it’s consumed, and why:</p>
+<ul>
+<li><strong>Not through its flake.</strong> Upstream’s <code>flake.nix</code> is a thin wrapper that exposes only docs and <code>easykubenixModules.default</code>. The real entry point is <code>default.nix</code>, which takes every dependency from the <a href="https://github.com/nixidae/nixidae">nixidae</a> umbrella revision named in its own <code>nix/umbrella.rev</code>, fetched by rev during eval.</li>
+<li><strong>Its nixpkgs is deliberately not overridden with ours.</strong> The node and pynixd environments are <code>buildEnv</code> outputs that nodes fetch by exact store path. Using the umbrella’s pins keeps those paths identical to what upstream CI pushes to <code>nixkube.cachix.org</code> (already a default substituter). Overriding nixpkgs would put us back to hand-pushing bootstrap paths to Attic.</li>
+<li><strong>The instance is built by hand, not with <code>kubenixInstance</code>.</strong> Upstream’s helper adds every key in its own <code>keys/</code> directory to <code>nixkube.pynixd.authorizedKeys</code>, so we call <code>nixkube.easykubenix</code> with <code>${nixkube}/kubenix</code> directly and pass only our keys.</li>
+</ul>
+<p>What changed from the old nix-csi layout (at the previous pin <code>7ddae07</code>):</p>
+<ul>
+<li>The cache, proxy and builder deployments merged into one <code>pynixd</code> StatefulSet (the cache/controller), plus builders the controller creates from <code>PodTemplate/nixkube-builder</code>. The old Deployment→StatefulSet hack for the <code>amd64</code> builder is gone.</li>
+<li><code>nix-cache-lb</code> (192.168.0.241:2222) and <code>nix-proxy</code> (192.168.0.240:2223) became one <code>pynixd-lb</code>, pinned to 192.168.0.241 on its default port 2222, so the cache’s address is unchanged. .240 is free.</li>
+<li>Options: <code>authorizedKeys</code> → <code>nixkube.pynixd.authorizedKeys</code>, <code>cache.storageClassName</code> → <code>nixkube.pynixd.storageClassName</code>, the per-role <code>nixConfig</code>s → shared <code>nixkube.nixConfig</code> (node, controller and builders) plus <code>nixkube.pynixd.controller.nixConfig</code> for the cache-only extras.</li>
+<li>The old cache GC loop (<code>environments/modules/gc.nix</code>) never deleted anything (its <code>jq</code> returned <code>null</code>, <code>--skip-live</code> isn’t a valid flag); fixed upstream in <code>e0e99491</code>.</li>
+</ul>
+<p><strong>Bumping it:</strong> change the rev in <code>flake.nix</code>, <code>nix flake lock</code>, then <code>nix build .#nixidyEnvs.x86_64-linux.dev.activationPackage --impure</code> and diff the rendered <code>dev/nix-csi</code> manifests. A bump changes the node and pynixd environments’ store paths, and no upstream cache has ours. <code>appTemplates/nix-csi.nix</code> realises both during eval and <code>k8s-switch-charts.sh</code> pushes every pinned store path to Attic, so a normal <code>nur switch k8s</code> covers it; check the push step listed them before the manifests go out, since nodes can’t start the driver without them. Upstream moves fast (hundreds of commits a month, frequent option reshuffles), so read <code>doc/options.md</code> at the new rev rather than assuming option names carry over.</p>
+<h2 id="the-self-hosted-attic-cache-exists-specifically-to-feed-nix-csi"><a class="header" href="#the-self-hosted-attic-cache-exists-specifically-to-feed-nix-csi">The self-hosted Attic cache exists specifically to feed nix-csi</a></h2>
+<p><code>appTemplates/attic.nix</code> / <code>clusters/dev/apps/attic.nix</code> deploy a self-hosted <a href="https://github.com/zhaofengli/attic">Attic</a> Nix binary cache backed by an S3-compatible store (currently <strong>Garage</strong>, <code>appTemplates/garage.nix</code> — see below; RustFS was the original backend and is now disabled, see further down) and the shared Postgres. This exists because the old nix-csi’s bootstrap components (<code>cache-init-env</code>, <code>node-init-env</code>, <code>builder-init-env</code>, <code>proxy-init-env</code>) were never published to any public substituter, so a cold cluster had nothing to fetch them from. nixkube’s CI now pushes its environments to <code>nixkube.cachix.org</code>, so Attic is the fallback for a rev upstream didn’t push, not the only source.</p>
+<p>Public cache name: <code>nixos</code>, at <code>https://attic.home.kronkltd.net/nixos</code>, public key <code>nixos:/5T+7JIEApx8OL/j4HhK1koV6jMPu3rZV098GsuBAi4=</code> (rotated 2026-09-13 after a <code>cache destroy</code>/<code>cache create</code> following Garage metadata corruption — see the Garage section below; the old key was <code>nixos:6s8iAyKEnH2z4spigUdDmt1VwiAwrvPA9vQNUd9if1k=</code>). Wired as a pull-side substituter (no token needed) in dotfiles’ <code>features/nix.nix</code>; pushing needs an <code>attic login</code> with a per-machine token (<code>kubectl exec -n attic deploy/attic -- atticadm -f /etc/atticd/server.toml make-token ...</code>).</p>
+<p>nixkube itself is wired to use it as a substituter (<code>appTemplates/nix-csi.nix</code>, <code>nixkubeEval</code>): <code>nixkube.nixConfig.settings</code> is shared by the node DaemonSet, the pynixd controller and its builders, and <code>nixkube.pynixd.controller.nixConfig.settings</code> adds the cache-only extras (<code>trusted-users = nix</code> and the workstation signing key). These are list-typed nix.conf settings, so adding to them from multiple modules <strong>appends</strong> rather than replaces upstream defaults (<code>nixkube.cachix.org</code>, <code>cache.nixos.org</code>).</p>
+<p><strong>If a nixkube pod crash-loops citing “no substituter that can build it” for an environment path</strong> (e.g. upstream CI didn’t push that rev): build it locally the way <code>kubenix/options.nix</code> does, <code>nix build --impure --expr 'let src = (builtins.getFlake (toString ./.)).inputs.nixkube; nk = import "${src}/default.nix" { system = "x86_64-linux"; }; in nk.pkgs.callPackage "${src}/environments/&lt;env&gt;" { inherit (nk.sources) dinix; }'</code> with <code>&lt;env&gt;</code> = <code>node</code> or <code>cache</code> (the pynixd environment), <code>attic push nixos &lt;out-path&gt;</code>, then <code>nur switch</code> → commit → push → let ArgoCD sync → <code>kubectl delete pod</code> the crash-looping pod to force it to pick up the refreshed ConfigMap.</p>
+<h2 id="garbage-collection"><a class="header" href="#garbage-collection">Garbage collection</a></h2>
+<p>Attic deletes any path nobody has downloaded in <code>services.attic.garbageCollection.retentionPeriod</code> (30 days by default; <code>[garbage-collection]</code> in <code>appTemplates/attic.nix</code>, checked every 12 hours). Until 2026-10-19 the default retention was zero, so nothing was ever collected. A cache-level <code>retention_period</code> (<code>attic cache configure nixos --retention-period ...</code>) overrides the default.</p>
+<p><strong>Only a NAR download counts as an access.</strong> atticd bumps an object’s <code>last_accessed_at</code> in <code>get_nar</code> (<code>server/src/api/binary_cache.rs</code>), not on a narinfo lookup, and <code>attic push</code> of a path it already has doesn’t touch it either. Each store path is its own object, so pulling an app’s top-level path doesn’t keep its dependencies alive. A pinned app that nothing re-pulls (pynixd keeps its own copy) would be collected after one retention period.</p>
+<p>So the <code>attic-keepalive</code> CronJob (daily, namespace <code>attic</code>) sends <code>HEAD /nixos/nar/&lt;hash&gt;.nar</code> for every path in the pinned closures, which counts as a download. The list is the <code>attic-keepalive</code> ConfigMap, written by step 7 of <code>scripts/k8s-switch-charts.sh</code> (<code>nix path-info --recursive</code> over the pinned paths this host has, minus paths signed by cache.nixos.org, which <code>attic push</code> skips). A failed run means a pinned path is missing from Attic: the log names its hash, and <code>nur switch k8s</code> re-pushes it from the workstation. Builds from <code>attic-watch-store</code> that nothing pins expire normally.</p>
+<p>Cachix: <code>features.nix.cachixPush</code> (off on every host since 2026-10-19) used to push every build to the public <code>duck1123.cachix.org</code> as well. Push single paths there by hand when needed (<code>cachix push duck1123 &lt;path&gt;</code>).</p>
+<h2 id="garage-backs-attics-storage-current-as-of-2026-08-31"><a class="header" href="#garage-backs-attics-storage-current-as-of-2026-08-31">Garage backs Attic’s storage (current, as of 2026-08-31)</a></h2>
+<p><code>appTemplates/garage.nix</code> / <code>clusters/dev/apps/garage.nix</code> deploy <a href="https://garagehq.deuxfleurs.fr/">Garage</a> (<code>dxflrs/garage</code>, hand-rolled resources — no published Helm chart repo exists upstream, only one meant to be cloned from Garage’s own git repo) as the S3-compatible backend for Attic’s <code>storage</code>. Attic shares Garage’s single auto-created <code>"default"</code> bucket rather than a dedicated one — Garage only provisions one bucket on boot, and atticd’s own object keys are content-hash-based, so collision risk with other Garage tenants (e.g. <code>xyops</code>) is effectively nil. Point at Garage’s <strong>ingress</strong> domain (<code>https://${config.services.garage.ingress.domain}</code>), not the in-cluster <code>garage.garage</code> ClusterIP — atticd generates presigned nar-download URLs against whatever host is configured, and <code>garage.garage</code> only resolves from inside the pod network, so external pulls (any LAN host, or any nix-csi bootstrap that isn’t itself a cluster pod) would 404 on DNS.</p>
+<p><strong>Region gotcha (fixed 2026-09-05, commit <code>a5bc0492</code>):</strong> an <code>AWS_REGION</code>/<code>AWS_DEFAULT_REGION</code> env var fix turned out to be a no-op. attic-server’s <code>get_nar</code> (<code>server/src/api/binary_cache.rs</code> upstream) hardcodes <code>prefer_stream=false</code> for single-chunk NARs, routing those downloads through a presigned S3 URL whose presigning codepath <strong>signs with <code>us-east-1</code> unconditionally</strong> — it ignores both <code>[storage].region</code> in <code>server.toml</code> and any <code>AWS_REGION</code> env var, confirmed empirically by comparing the presigned redirect’s signature scope before/after the env var change. Since that codepath can’t be configured or disabled from Attic’s side, the fix is to align Garage’s <code>s3_region</code> to <code>"us-east-1"</code> instead so it accepts what Attic actually sends (<code>appTemplates/garage.nix</code>) — not because Garage cares what the region is named, purely to match what attic-server hardcodes. Any other Garage S3 consumer added in the future needs the same region value if it goes through Attic’s presigned-URL path (<code>xyops</code> was updated to match for consistency, though its Node-based S3 client isn’t actually subject to this bug).</p>
+<p><strong>LMDB metadata corruption incident (2026-09-13):</strong> a Deployment rollout on 2026-09-03 (<code>replicas: 1</code>, RWO Longhorn volumes) hit a <code>FailedAttachVolume</code> storm bouncing the pod between nodes while <code>garage-meta</code> was in flux, corrupting its LMDB tree (<code>MDB_INCOMPATIBLE: Operation and DB incompatible, or DB flags changed</code>, panicking on every subsequent start). No Longhorn backup/snapshot existed for <code>garage-meta</code>. Recovery: <code>kubectl delete</code> only <code>/data/meta/db.lmdb</code> (not the whole <code>garage-meta</code> PVC) via a debug pod pinned to the same node with <code>nodeName</code> — this preserves <code>node_key</code>/<code>cluster_layout</code>, so Garage reinitializes with the same node identity and layout, and its bootstrap idempotently recreates the <code>default</code> bucket and the same access key already in <code>attic-s3-credentials</code>, needing no secret changes. <strong>Residual effect worth knowing:</strong> this wipes Garage’s own object index, but Attic’s Postgres database is untouched, so it kept advertising narinfos for objects Garage no longer has — those 200 on the narinfo request but hard-fail (<code>NoSuchKey</code>) on actual nar fetch, which nix treats as fatal rather than falling back to another substituter. Fixed by <code>attic cache destroy nixos</code> + <code>attic cache create nixos --public --priority 41 --upstream-cache-key-name cache.nixos.org-1</code>, which resets Postgres cleanly but <strong>rotates the signing keypair</strong> — every <code>trusted-public-keys</code> reference to the old key (<code>features/nix.nix</code>, <code>appTemplates/nix-csi.nix</code>, <code>appTemplates/xysat.nix</code>, this doc) needed updating and redeploying fleet-wide before hosts would trust the cache again. <code>atticadm</code> has no cache-reconciliation command, and the default <code>attic login</code> token lacks <code>destroy_cache</code>/<code>create_cache</code> permission — mint a short-lived elevated token first: <code>kubectl exec -n attic deploy/attic -- atticadm -f /etc/atticd/server.toml make-token --sub &lt;name&gt; --validity 1h --pull nixos --push nixos --destroy-cache nixos --create-cache nixos --configure-cache nixos</code>, <code>attic login &lt;alias&gt; https://attic.home.kronkltd.net/ &lt;token&gt;</code>, then operate as <code>&lt;alias&gt;:nixos</code>.</p>
+<p><strong>Second corruption, and the switch to sqlite (2026-09-20):</strong> a <code>NodeNotReady</code> on nasnix plus a window where Longhorn’s CSI driver was unregistered killed the pod uncleanly, and the LMDB tree was corrupt again (<code>MDB_CURSOR_FULL</code> panic at <code>block_local_resync_errors</code>, pod crash-looping ~370 times). Two incidents in a week, so instead of repairing <code>db.lmdb</code> again, <code>appTemplates/garage.nix</code> now sets <code>db_engine = "sqlite"</code> (slower, but tolerates unclean shutdowns; the v2.3.0 image is already built with it) and both volumes were wiped completely (meta <em>and</em> data — the cache is rebuildable, and orphaned data blocks are useless without their metadata). Garage’s <code>--default-bucket</code> bootstrap recreates the <code>default</code> bucket and the same access key from <code>garage-secrets</code>, so nothing else needed reconfiguring. Wiping recipe that worked: (1) set <code>replicas: 0</code> for garage <em>in git</em> (edit <code>dev/garage/Deployment-garage.yaml</code> in the manifests repo, push, <code>nur argocd refresh garage</code>) — the crash-looping pod otherwise restarts mid-wipe (with the new engine it starts <em>successfully</em>, creating <code>db.sqlite*</code> under you); (2) run a throwaway busybox pod with <code>nodeName</code> pinned to the volumes’ node mounting <code>garage-meta</code>/<code>garage-data</code> and <code>find &lt;dir&gt; -mindepth 1 -delete</code> each (skip <code>du</code> — the data volume has huge file counts and it crawls); (3) restore <code>replicas: 1</code> as a normal follow-up commit and refresh. <strong>Attic’s Postgres must also be reset</strong> (done 2026-09-20) or it advertises objects Garage no longer has (see above): rather than <code>cache destroy</code>/<code>create</code> (which rotates the signing key again), truncate only the content tables and leave the <code>cache</code> row — and therefore the keypair — alone: <code>TRUNCATE object, chunkref, nar, chunk CASCADE;</code> in the <code>attic</code> database, then <code>kubectl delete pod -n attic &lt;pod&gt;</code>. Attic dedups by NAR hash in Postgres, so without this reset, re-pushing a path attic “already has” uploads nothing.</p>
+<p><strong>Third corruption, and the move off nasnix (2026-09-26):</strong> the sqlite metadata DB was corrupt too (<code>Unable to open metadata db: Sqlite: timed out waiting for connection: database disk image is malformed</code>, ~150 restarts). All three incidents were on nasnix. It’s the NAS VM (QEMU), and Longhorn’s <code>/var/lib/longhorn</code> there is on its single virtual disk, which was at <code>some 79% / full 57%</code> IO pressure (<code>/proc/pressure/io</code>, avg10) when checked. So Garage now skips Longhorn entirely: <code>services.garage.hostPath = "/var/lib/garage"</code> with <code>hostAffinity = "nixmini"</code> (bare-metal NVMe) puts <code>meta/</code> and <code>data/</code> in plain <code>hostPath</code> directories, with no PVC/PV (<code>appTemplates/garage.nix</code>). Data was wiped, not migrated (useless without its metadata), and Attic’s content tables were truncated as before. The old Longhorn volumes (<code>pvc-12507954-e2c5-4fd6-9a00-498f96993445</code> meta, <code>pvc-06689573-2c6c-4acd-961d-95a4801239b2</code> data) were left orphaned by the prune (Retain) and can be deleted from Longhorn. <strong>Trade-off:</strong> Garage now only runs on nixmini. If that node is down, so is Garage (and Attic’s nar downloads), and moving it means copying <code>/var/lib/garage</code> by hand. To wipe it again: scale to 0 as above, then <code>ssh nixmini sudo rm -rf /var/lib/garage/{meta,data}</code>.</p>
+<h2 id="rustfs--the-previous-backend-now-disabled-but-still-configured-not-deleted"><a class="header" href="#rustfs--the-previous-backend-now-disabled-but-still-configured-not-deleted">RustFS — the previous backend, now disabled but still configured (not deleted)</a></h2>
+<p>Garage replaced RustFS as Attic’s storage backend on 2026-08-31 (<code>appTemplates/rustfs.nix</code>/<code>clusters/dev/apps/rustfs.nix</code> still exist, disabled in <code>clusters/dev/state.json</code>, kept around rather than deleted). <code>clusters/dev/apps/nocodb.nix</code> was migrated to Garage on 2026-09-06 (re-enabled at the same time, see <code>appTemplates/nocodb.nix</code>’s <code>storage.endpoint</code> doc for why it uses Garage’s ingress domain rather than the in-cluster <code>garage.garage</code> ClusterIP).</p>
+<p><strong>One remaining loose end, as of this writing:</strong> <code>clusters/dev/apps/longhorn.nix</code>’s <code>backupTargetCredential</code> still points at <code>rustfs-svc.rustfs:9000</code> using <code>secrets.rustfs.*</code> — Longhorn backups have not been migrated to Garage and are presumably non-functional while RustFS is disabled. Check this before relying on a Longhorn backup existing.</p>
+<p>The RustFS-specific gotchas below are kept for reference (relevant again if RustFS is ever re-enabled for one of the above, or reused elsewhere) but don’t apply to Attic’s current setup:</p>
+<ul>
+<li>RustFS (<code>rustfs</code>, Deployment, namespace <code>rustfs</code>) is alpha-quality (<code>rustfs:1.0.0-alpha.90</code> as of writing) and once crash-looped for 9 days without <code>kubectl get pods -A</code> surfacing it (only <code>grep -v Running</code> does). Known failure signature: repeated restarts within ~800ms each, <code>[FATAL] Server encountered an error and is shutting down: File access denied</code> (a generic message, not tied to a specific path). Root cause observed once: the <code>rustfs-logs</code> PVC (256Mi, <code>local-path</code> — size isn’t actually enforced by <code>local-path-provisioner</code>) had accumulated far past its configured retention (243 files / 18.7GB against a “keep 30” policy) — an alpha-quality bug in the log cleaner’s handling of a large backlog, not a genuine authz issue despite the error text. Fix: find the PV’s host path (<code>kubectl get pv &lt;pv-name&gt; -o jsonpath='{.spec.local.path}'</code>), clear out <code>/logs</code> inside it via <code>kubectl debug node/&lt;node&gt;</code> as root, restart the pod — these are just RustFS’s own server logs, safe to delete wholesale.</li>
+<li>RustFS’s Service is named <code>rustfs-svc</code>, not <code>rustfs</code> (the <code>rustfs.rustfs:9000</code> endpoint in <code>clusters/dev/apps/nocodb.nix</code> above is this exact bug, still unfixed).</li>
+<li>RustFS’s own Helm chart Ingress template hardcodes its backend to the console Service port for every host given to it — the S3 API port (9000) is never reachable through that chart’s own ingress mechanism; a working S3-API ingress needed a hand-rolled second <code>Ingress</code> resource (<code>appTemplates/rustfs.nix</code>’s <code>extraResources.ingresses.rustfs-api</code>).</li>
+<li>RustFS’s Helm chart defaults <code>podSecurityContext</code> to uid/gid <code>10001</code>; when backed by NFS this must match a uid the NAS actually grants write access to — see <code>services.rustfs.uid</code> in <code>appTemplates/rustfs.nix</code>.</li>
+</ul>
+<h2 id="other-attic-config-gotchas-only-relevant-if-touching-its-config-again"><a class="header" href="#other-attic-config-gotchas-only-relevant-if-touching-its-config-again">Other Attic config gotchas (only relevant if touching its config again)</a></h2>
+<ul>
+<li><code>atticd</code>’s config: omitting <code>[database].url</code> correctly falls back to <code>$ATTIC_SERVER_DATABASE_URL</code>, but the <code>[database]</code> table header itself must still be present or startup fails with <code>missing field \</code>database`<code>before any per-field default applies. Same for</code>[chunking]<code>/</code>[compression]<code>— no serde defaults, real values are required (upstream's</code>config-template.toml` has working ones).</li>
+<li><code>allowed-hosts</code> must include every Host header actually used to connect: the public ingress domain, <code>localhost:&lt;port&gt;</code> (for <code>kubectl exec</code> admin commands against <code>http://localhost:8080</code>), and <code>&lt;svc&gt;.&lt;ns&gt;:&lt;port&gt;</code> for any in-cluster caller.</li>
+<li>The ingress needs the <code>cert-manager.io/cluster-issuer</code> annotation explicitly — without it, cert-manager silently never issues a Certificate and Traefik serves its default self-signed cert instead. Check with <code>kubectl get certificate -n &lt;ns&gt;</code>; <code>curl -k</code> masks this, so check the real issuer via <code>openssl s_client ... | openssl x509 -noout -issuer</code>.</li>
+<li>Attic records the S3 <code>region</code> and <code>bucket</code> <strong>per chunk row</strong> (<code>chunk.remote_file</code>, JSON) at upload time and uses those values, not the live config, to fetch that chunk later. Changing <code>[storage]</code> endpoint/bucket/region (or moving to another backend) leaves every older chunk pointing at the old location forever; the 2026-08-31 RustFS→Garage move left ~96% of rows phantom. After any storage change or wipe, compare <code>chunk</code>/<code>nar</code> row counts against the bucket’s real object count (<code>kubectl exec -n garage deploy/garage -- /garage bucket info default</code>) and truncate the content tables (see the Garage section above).</li>
+<li><code>atticd</code> reads <code>server.toml</code> once at startup with no configHash-style rollout trigger — changing the ConfigMap alone does nothing until the pod is restarted (<code>kubectl delete pod -n attic &lt;pod&gt;</code>).</li>
+<li>ArgoCD <code>PostSync</code> hooks (e.g. <code>postgresql-init-databases</code>) only fire on an actual sync operation, not a <code>refresh=hard</code> annotation alone. If a new database entry doesn’t show up, trigger a real sync (or run the equivalent SQL by hand — see the Job’s own script for the idempotent pattern) rather than just refreshing.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../../modules/kubernetes/docs/homepage-dashboard.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../../modules/kubernetes/docs/nixidy-module-system.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../../modules/kubernetes/docs/homepage-dashboard.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../../modules/kubernetes/docs/nixidy-module-system.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../../mark-09e88c2c.min.js"></script>
+        <script src="../../../searcher-09f2665d.js"></script>
+
+        <script src="../../../clipboard-1626706a.min.js"></script>
+        <script src="../../../highlight-abc7f01d.js"></script>
+        <script src="../../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
