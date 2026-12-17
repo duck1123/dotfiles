@@ -2,6 +2,7 @@
 #
 #   nix build .#docs     # site in result/share/doc/dotfiles
 #   nur docs             # build and open it
+#   nix build .#docs-markdown   # just the Markdown pages (also used by `nur site`)
 #
 # Options come from a real host's evaluation (inspernix), filtered to those
 # declared in this repo, so nixpkgs/home-manager options are left out. The
@@ -129,19 +130,31 @@ in
 {
   perSystem =
     { pkgs, system, ... }:
-    lib.optionalAttrs (system == "x86_64-linux") {
-      packages.docs = pkgs.runCommand "dotfiles-docs" { nativeBuildInputs = [ pkgs.mdbook ]; } ''
-        mkdir -p book/src
-        cp ${pkgs.writeText "book.toml" bookToml} book/book.toml
-        cp ${pkgs.writeText "SUMMARY.md" summary} book/src/SUMMARY.md
-        cp ${pkgs.writeText "README.md" readme} book/src/README.md
-        ${lib.concatMapStrings (page: ''
-          {
-            printf '# %s\n\n%s\n' ${lib.escapeShellArg page.title} ${lib.escapeShellArg page.intro}
-            cat ${(page.doc pkgs).optionsCommonMark}
-          } > book/src/${page.file}
-        '') pages}
-        mdbook build book --dest-dir $out/share/doc/dotfiles
-      '';
-    };
+    lib.optionalAttrs (system == "x86_64-linux") (
+      let
+        # The option pages as plain Markdown, one file per entry in `pages`.
+        # Shared by the mdBook site below and `nur site` (Doccupine).
+        docsMarkdown = pkgs.runCommand "dotfiles-docs-markdown" { } ''
+          mkdir -p $out
+          ${lib.concatMapStrings (page: ''
+            {
+              printf '# %s\n\n%s\n' ${lib.escapeShellArg page.title} ${lib.escapeShellArg page.intro}
+              cat ${(page.doc pkgs).optionsCommonMark}
+            } > $out/${page.file}
+          '') pages}
+        '';
+      in
+      {
+        packages.docs-markdown = docsMarkdown;
+
+        packages.docs = pkgs.runCommand "dotfiles-docs" { nativeBuildInputs = [ pkgs.mdbook ]; } ''
+          mkdir -p book/src
+          cp ${pkgs.writeText "book.toml" bookToml} book/book.toml
+          cp ${pkgs.writeText "SUMMARY.md" summary} book/src/SUMMARY.md
+          cp ${pkgs.writeText "README.md" readme} book/src/README.md
+          cp ${docsMarkdown}/*.md book/src/
+          mdbook build book --dest-dir $out/share/doc/dotfiles
+        '';
+      }
+    );
 }

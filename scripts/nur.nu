@@ -276,10 +276,20 @@ export def "nur docs" [--print]: nothing -> nothing {
 const SITE_DIR = "site"
 const SITE_REPO_URL = "https://github.com/duck1123/dotfiles/blob/master"
 
-# Source docs and where each lands: {src, slug, category, categoryOrder, order}
-def site-pages []: nothing -> table {
+# Build the option reference pages (`.#docs-markdown`, modules/flake/docs.nix)
+# and return their store directory.
+def site-options-dir []: nothing -> string {
+  print -e "site: building the option reference (.#docs-markdown)..."
+  ^nix build .#docs-markdown --no-link --print-out-paths | str trim
+}
+
+# Source docs and where each lands: {src, slug, category, categoryOrder, order}.
+# `options_dir` is site-options-dir's output, or null to leave the option
+# reference out.
+def site-pages [options_dir?: string]: nothing -> table {
   let docs_order = [setup architecture nur_commands secrets nas]
   let k8s_order = [architecture deployment-workflow bootstrap]
+  let options_order = [host nixos home-manager]
   let rank = {|order: list<string>, name: string|
     let i = ($order | enumerate | where item == $name | get index? | get 0?)
     if $i == null { 100 } else { $i }
@@ -292,6 +302,12 @@ def site-pages []: nothing -> table {
   | append (glob modules/kubernetes/docs/*.md | sort | each {|p|
       let name = ($p | path parse | get stem)
       {src: ($p | path relative-to $env.PWD), slug: $"kubernetes-($name)", category: "Kubernetes", categoryOrder: 2, order: (do $rank $k8s_order $name)}
+    })
+  | append (if $options_dir == null { [] } else {
+      glob ($options_dir | path join '*.md') | sort | each {|p|
+        let name = ($p | path parse | get stem)
+        {src: $p, slug: $"options-($name)", category: "Options", categoryOrder: 3, order: (do $rank $options_order $name)}
+      }
     })
 }
 
@@ -314,6 +330,15 @@ def site-link [target: string, src: string, routes: record]: nothing -> string {
 # Make one prose line (outside code fences) safe for MDX: escape `<`/`{` and
 # rewrite links, leaving inline code spans alone.
 def site-mdx-line [line: string, src: string, routes: record]: nothing -> string {
+  # Doccupine's "On this page" shows heading source verbatim, so headings get
+  # no escapes: drop nixosOptionsDoc's `\.`/`\*` (plain text in a heading) and
+  # write `<name>` as `‹name›`, since MDX can't take a bare `<` there.
+  let line = if ($line =~ '^#{1,6}\s') {
+    $line
+    | str replace --all '\.' '.'
+    | str replace --all '\*' '*'
+    | str replace --all --regex '\\?<([^<>\s]+)>' '‹$1›'
+  } else { $line }
   $line
   | str replace --all --regex '<(https?://[^>\s]+)>' '[$1]($1)'
   | split row '`'
@@ -321,6 +346,7 @@ def site-mdx-line [line: string, src: string, routes: record]: nothing -> string
   | each {|seg|
       if ($seg.index mod 2) == 1 { $seg.item } else {
         $seg.item
+        | str replace --all '\<' '<'  # nixosOptionsDoc's escape; re-escaped below
         | str replace --all '{' '\{'
         | str replace --all '}' '\}'
         | str replace --all '<' '&lt;'
@@ -371,8 +397,9 @@ def site-mdx [page: record, routes: record]: nothing -> string {
 
 # Write the MDX copies into site/docs/, touching only files that changed and
 # removing ones whose source is gone (so Doccupine's watcher sees real edits).
-def site-stage []: nothing -> nothing {
-  let pages = (site-pages)
+# `options_dir` as for site-pages.
+def site-stage [options_dir?: string]: nothing -> nothing {
+  let pages = (site-pages $options_dir)
   let routes = ($pages | reduce --fold {} {|p, acc| $acc | insert $p.src (site-route $p.slug) })
   let dir = ($SITE_DIR | path join docs)
   mkdir $dir
@@ -396,14 +423,16 @@ def --wrapped site-doccupine [...args: string] {
 
 # Live preview of the Doccupine site at http://localhost:3000 (the port is in
 # site/doccupine.json; Doccupine picks the next free one if it's taken).
-# Re-stages the Markdown docs whenever one changes.
-export def "nur site" []: nothing -> nothing {
-  site-stage
+# Re-stages the Markdown docs whenever one changes. The option reference is
+# built once at start (restart to pick up option changes); --no-options skips it.
+export def "nur site" [--no-options]: nothing -> nothing {
+  let options_dir = if $no_options { null } else { site-options-dir }
+  site-stage $options_dir
   let root = (pwd)
   let watchers = [docs modules/kubernetes/docs] | each {|d|
     job spawn {
       cd $root
-      watch $d --glob '*.md' --quiet {|| try { site-stage } catch {|e| print -e $"site-stage: ($e.msg)" } }
+      watch $d --glob '*.md' --quiet {|| try { site-stage $options_dir } catch {|e| print -e $"site-stage: ($e.msg)" } }
     }
   }
   try {
@@ -415,8 +444,9 @@ export def "nur site" []: nothing -> nothing {
 
 # Stage the docs and generate site/nextjs-app/ (no dependency install/build).
 # --production also installs its dependencies and runs `next build`.
-export def "nur site build" [--production]: nothing -> nothing {
-  site-stage
+# --no-options leaves out the option reference.
+export def "nur site build" [--production, --no-options]: nothing -> nothing {
+  site-stage (if $no_options { null } else { site-options-dir })
   let root = (pwd)
   cd $SITE_DIR
   site-doccupine build
@@ -429,9 +459,10 @@ export def "nur site build" [--production]: nothing -> nothing {
   }
 }
 
-# Only write the MDX copies into site/docs/
-export def "nur site stage" []: nothing -> nothing {
-  site-stage
+# Only write the MDX copies into site/docs/ (--no-options: without the option
+# reference)
+export def "nur site stage" [--no-options]: nothing -> nothing {
+  site-stage (if $no_options { null } else { site-options-dir })
 }
 
 # Format all .nix files using nixfmt
