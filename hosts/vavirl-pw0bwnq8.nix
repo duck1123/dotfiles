@@ -10,7 +10,7 @@
     emacs.enable = true;
     font.enable = true;
     git.enable = true;
-    java.enable = true;
+    java.enable = false;
     nix.enable = true;
     nushell.enable = true;
     starship.enable = true;
@@ -48,15 +48,6 @@
         # WAYLAND_DISPLAY at it directly (a value containing '/' bypasses
         # XDG_RUNTIME_DIR), so GUI apps like jake can find the compositor.
         sessionVariables.WAYLAND_DISPLAY = "/mnt/wslg/runtime-dir/wayland-0";
-
-        packages = with pkgs; [
-          # bat
-          # direnv
-          # htop
-          # nh
-          # ripgrep
-          # sqlcmd
-        ];
       };
 
       dconf.enable = false;

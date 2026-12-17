@@ -62,8 +62,18 @@
         # colmena
         # devenv
         # distrobox
+        # nh ships a nushell autoload completer that uses the deprecated
+        # positional `spans` input and wraps ours; drop it. nushell/config.nu
+        # completes nh instead.
+        (symlinkJoin {
+          name = "nh-${nh.version}";
+          paths = [ nh ];
+          postBuild = "rm $out/share/nushell/vendor/autoload/nh.nu";
+        })
         nix-output-monitor
+        nix-tree
         nixd
+        nixfmt
         sops
         ssh-to-age
         statix

@@ -21,6 +21,7 @@
         packages =
           with pkgs;
           [
+            brotab
             carapace
             fish
             jc

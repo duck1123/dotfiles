@@ -86,7 +86,7 @@
         k9s
         # krew
         # kty
-        # lens
+        lens
         mqttx-cli
       ];
     };
