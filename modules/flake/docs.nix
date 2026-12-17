@@ -1,8 +1,10 @@
-# Option reference for this repo, built with nixosOptionsDoc and mdBook.
+# The repo's docs as an mdBook site: README.md, docs/, modules/kubernetes/docs/
+# and an option reference built with nixosOptionsDoc. Published to GitHub
+# Pages by `nur docs publish`.
 #
 #   nix build .#docs     # site in result/share/doc/dotfiles
 #   nur docs             # build and open it
-#   nix build .#docs-markdown   # just the Markdown pages (also used by `nur site`)
+#   nix build .#docs-markdown   # just the option pages (also used by `nur site`)
 #
 # Options come from a real host's evaluation (inspernix), filtered to those
 # declared in this repo, so nixpkgs/home-manager options are left out. The
@@ -17,6 +19,31 @@ let
   homeOptions = self.homeConfigurations."duck@${docHost}".options;
 
   repoUrl = "https://github.com/duck1123/dotfiles/blob/master";
+
+  # Only the hand-written docs, so other edits don't rebuild the book
+  docsSrc = lib.fileset.toSource {
+    root = ../..;
+    fileset = lib.fileset.unions [
+      ../../README.md
+      (lib.fileset.fileFilter (f: f.hasExt "md") ../../docs)
+      (lib.fileset.fileFilter (f: f.hasExt "md") ../kubernetes/docs)
+    ];
+  };
+
+  # Sidebar order (file stems); unlisted pages follow alphabetically. Keep in
+  # step with site-pages in scripts/nur.nu.
+  docsOrder = [
+    "setup"
+    "architecture"
+    "nur_commands"
+    "secrets"
+    "nas"
+  ];
+  k8sOrder = [
+    "architecture"
+    "deployment-workflow"
+    "bootstrap"
+  ];
   src = "${toString self.outPath}/";
 
   # "/nix/store/...-source/modules/x.nix, via option flake.modules..." -> "modules/x.nix"
@@ -101,26 +128,20 @@ let
 
   bookToml = ''
     [book]
-    title = "Dotfiles options"
+    title = "Dotfiles"
     src = "src"
 
     [output.html]
     no-section-label = true
+    site-url = "/dotfiles/"
+    git-repository-url = "https://github.com/duck1123/dotfiles"
 
     [output.html.search]
     limit-results = 50
   '';
 
-  summary = ''
-    # Summary
-
-    [Introduction](README.md)
-
-    ${lib.concatMapStrings (page: "- [${page.title}](${page.file})\n") pages}
-  '';
-
-  readme = ''
-    # Dotfiles options
+  optionsReadme = ''
+    # Option reference
 
     Generated from the module declarations in this repo by `nixosOptionsDoc`,
     using the `${docHost}` configuration. Defaults are shown as that
@@ -147,14 +168,28 @@ in
       {
         packages.docs-markdown = docsMarkdown;
 
-        packages.docs = pkgs.runCommand "dotfiles-docs" { nativeBuildInputs = [ pkgs.mdbook ]; } ''
-          mkdir -p book/src
-          cp ${pkgs.writeText "book.toml" bookToml} book/book.toml
-          cp ${pkgs.writeText "SUMMARY.md" summary} book/src/SUMMARY.md
-          cp ${pkgs.writeText "README.md" readme} book/src/README.md
-          cp ${docsMarkdown}/*.md book/src/
-          mdbook build book --dest-dir $out/share/doc/dotfiles
-        '';
+        packages.docs =
+          pkgs.runCommand "dotfiles-docs"
+            {
+              nativeBuildInputs = [
+                pkgs.mdbook
+                pkgs.python3
+              ];
+            }
+            ''
+              mkdir -p book/src
+              cp ${pkgs.writeText "book.toml" bookToml} book/book.toml
+              python3 ${./docs-book.py} \
+                --repo ${docsSrc} \
+                --options ${docsMarkdown} \
+                --options-readme ${pkgs.writeText "README.md" optionsReadme} \
+                --out book/src \
+                --repo-url ${repoUrl} \
+                --docs-order ${lib.concatStringsSep "," docsOrder} \
+                --k8s-order ${lib.concatStringsSep "," k8sOrder} \
+                --options-order ${lib.concatMapStringsSep "," (page: lib.removeSuffix ".md" page.file) pages}
+              mdbook build book --dest-dir $out/share/doc/dotfiles
+            '';
       }
     );
 }

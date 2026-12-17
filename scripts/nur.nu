@@ -260,12 +260,39 @@ export def "nur ci" []: nothing -> nothing {
   nur build --all
 }
 
-# Build the option reference (modules/flake/docs.nix) and open it in a browser.
+# Build the mdBook docs site (modules/flake/docs.nix) and open it in a browser.
 # --print only prints the file:// URL.
 export def "nur docs" [--print]: nothing -> nothing {
   let out = (^nix build .#docs --no-link --print-out-paths | str trim)
   let url = $"file://($out)/share/doc/dotfiles/index.html"
   if $print { print $url } else { ^xdg-open $url }
+}
+
+# Build the mdBook docs site and publish it to GitHub Pages: force-push it as
+# the only commit on origin's gh-pages branch, which Pages serves at
+# https://duck1123.github.io/dotfiles/. Built from the working tree, so
+# uncommitted doc edits go out too.
+export def "nur docs publish" []: nothing -> nothing {
+  let out = (^nix build .#docs --no-link --print-out-paths | str trim)
+  let remote = (^git remote get-url origin | str trim)
+  let rev = (^git rev-parse --short HEAD | str trim)
+  let dirty = (^git status --porcelain | str trim | is-not-empty)
+  let tmp = (^mktemp -d | str trim)
+  try {
+    ^cp -r $"($out)/share/doc/dotfiles/." $tmp
+    ^chmod -R u+w $tmp
+    touch ($tmp | path join .nojekyll)  # serve files as-is, no Jekyll
+    let msg = $"docs: build of ($rev)(if $dirty { ' + uncommitted changes' } else { '' })"
+    ^git -C $tmp init --quiet --initial-branch gh-pages
+    ^git -C $tmp add --all
+    ^git -C $tmp commit --quiet --message $msg
+    ^git -C $tmp push --force --quiet $remote gh-pages
+    print $"Published ($msg) to gh-pages"
+  } catch {|e|
+    rm -rf $tmp
+    error make {msg: $"docs publish: ($e.msg)"}
+  }
+  rm -rf $tmp
 }
 
 # --- Doccupine site (site/) ---------------------------------------------------
