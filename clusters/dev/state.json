@@ -89,6 +89,9 @@
   "hivemq": {
     "enable": false
   },
+  "holyarrs": {
+    "enable": true
+  },
   "home-assistant": {
     "enable": false,
     "pins": {
