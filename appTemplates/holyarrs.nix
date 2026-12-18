@@ -79,6 +79,12 @@ rec {
       default = "10.42.0.0/16";
     };
 
+    extraAllowedHosts = mkOption {
+      description = mdDoc "Host names to allow besides the ingress domain. HolyArrs only saves settings when it's reached by an IP address, `localhost`, or a name in HOLYARRS_ALLOWED_HOSTS.";
+      type = types.listOf types.str;
+      default = [ ];
+    };
+
     owner = {
       name = mkOption {
         description = mdDoc "HOLYARRS_OWNER_NAME: the owner account created at first start. Without it, the first visitor to the web UI becomes the owner.";
@@ -154,6 +160,10 @@ rec {
                     {
                       name = "HOLYARRS_TRUSTED_PROXIES";
                       value = cfg.trustedProxies;
+                    }
+                    {
+                      name = "HOLYARRS_ALLOWED_HOSTS";
+                      value = concatStringsSep "," ([ cfg.ingress.domain ] ++ cfg.extraAllowedHosts);
                     }
                   ]
                   ++ optionals hasOwner [
