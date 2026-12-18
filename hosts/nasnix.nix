@@ -21,7 +21,7 @@ in
     firefox.enable = true;
     font.enable = true;
     git.enable = true;
-    glances.enable = false;
+    glances.enable = true;
     jujutsu.enable = false;
 
     kubernetes = {

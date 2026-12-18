@@ -30,7 +30,7 @@ in
     font.enable = true;
     gaming.enable = true;
     git.enable = true;
-    glances.enable = false;
+    glances.enable = true;
 
     kubernetes = {
       client.enable = true;

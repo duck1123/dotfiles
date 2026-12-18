@@ -24,7 +24,7 @@ in
     firefox.enable = true;
     font.enable = true;
     git.enable = true;
-    glances.enable = false;
+    glances.enable = true;
 
     kubernetes = {
       client.enable = true;

@@ -39,7 +39,7 @@ in
     font.enable = true;
     gaming.enable = true;
     git.enable = true;
-    glances.enable = false;
+    glances.enable = true;
     java.enable = true;
     jujutsu.enable = false;
     kubernetes.client.enable = true;
