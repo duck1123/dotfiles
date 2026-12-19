@@ -109,7 +109,12 @@ in
     image = mkOption {
       description = mdDoc "The PostgreSQL image (should include pgvector for Immich)";
       type = types.str;
-      default = "pgvector/pgvector:pg17";
+      # Pinned to a pgvector release and a Debian base. The floating `pg17` tag
+      # moved to pgvector 1.0.0 on trixie (2026-12-08): Immich only accepts
+      # pgvector <1, and the databases were created under bookworm's glibc 2.36
+      # collation. Change the base only together with a REINDEX of every
+      # database and ALTER DATABASE ... REFRESH COLLATION VERSION.
+      default = "pgvector/pgvector:0.8.7-pg17-bookworm";
     };
 
     persistenceSize = mkOption {
