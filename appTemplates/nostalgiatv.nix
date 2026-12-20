@@ -22,7 +22,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "purestream711/nostalgiatv-server:0.10.63-20261116-0440";
+      default = "purestream711/nostalgiatv-server:0.11.20-20261219-0827";
     };
 
     service.port = mkOption {

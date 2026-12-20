@@ -43,7 +43,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "ghcr.io/bookorbit/bookorbit:3.11.0";
+      default = "ghcr.io/bookorbit/bookorbit:3.13.0";
     };
 
     service.port = mkOption {

@@ -16,7 +16,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "linuxserver/sabnzbd:5.1.3-ls279";
+      default = "linuxserver/sabnzbd:5.2.0-ls288";
     };
 
     service.port = mkOption {

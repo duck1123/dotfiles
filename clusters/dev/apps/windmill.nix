@@ -4,7 +4,7 @@
     # hostAffinity = "nixmini";
     # Upgrading also means bumping wmill-cli to the same version
     # (modules/kubernetes/pkgs/windmill-sync.nix and wmill-cli/package.json).
-    image = "ghcr.io/windmill-labs/windmill-full:1.855.1";
+    image = "ghcr.io/windmill-labs/windmill-full:1.917.0";
 
     ingressProvider = "traefik-lan";
     ingress.tls.enable = true;

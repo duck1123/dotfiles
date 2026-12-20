@@ -122,7 +122,8 @@ rec {
               containers = [
                 {
                   inherit name;
-                  image = "qmcgaw/gluetun:latest";
+                  # The main-branch build of 2026-11-20 (newer than v3.41.3, the last release).
+                  image = "qmcgaw/gluetun:latest@sha256:3c43ec327d7ab2b5f1dc798b92a7640de9a1e1b74a81c9a5143adb383c03d28b";
                   imagePullPolicy = "IfNotPresent";
                   securityContext = {
                     capabilities.add = [

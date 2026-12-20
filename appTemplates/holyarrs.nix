@@ -60,7 +60,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image. Pin an exact version: releases come several times a week.";
       type = types.str;
-      default = "holyarrs/holyarrs:1.4.6";
+      default = "holyarrs/holyarrs:1.4.10";
     };
 
     service.port = mkOption {

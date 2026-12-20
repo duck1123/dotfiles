@@ -45,7 +45,7 @@ in
     image = mkOption {
       description = mdDoc "The garage container image";
       type = types.str;
-      default = "dxflrs/garage:v2.4.1";
+      default = "dxflrs/garage:v2.6.0";
     };
 
     # 64 hex chars, e.g. `openssl rand -hex 32`. Only matters for

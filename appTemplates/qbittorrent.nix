@@ -28,7 +28,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "linuxserver/qbittorrent:5.3.0_v2.1.2-ls485";
+      default = "linuxserver/qbittorrent:5.3.1_v2.1.3-ls494";
     };
 
     service.port = mkOption {
@@ -47,7 +47,7 @@ rec {
       image = mkOption {
         description = mdDoc "The gluetun docker image";
         type = types.str;
-        default = "qmcgaw/gluetun:latest@sha256:b0ee2135e6ba52ad3f102aae9663707cd1c9531485117067a380d3b2b6dd991d";
+        default = "qmcgaw/gluetun:latest@sha256:3c43ec327d7ab2b5f1dc798b92a7640de9a1e1b74a81c9a5143adb383c03d28b";
       };
 
       wireguardPrivateKey = mkOption {

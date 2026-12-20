@@ -51,7 +51,7 @@ rec {
     image = mkOption {
       description = mdDoc "Docker image to use (combined frontend+API image). Pin a release tag, not `:latest`.";
       type = types.str;
-      default = "ghcr.io/gramps-project/grampsweb:26.7.0";
+      default = "ghcr.io/gramps-project/grampsweb:26.12.0";
     };
 
     treeName = mkOption {

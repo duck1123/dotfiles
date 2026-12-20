@@ -21,7 +21,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "redis:8.10.3-alpine";
+      default = "redis:8.12.2-alpine";
     };
 
     password = mkOption {

@@ -16,7 +16,7 @@ rec {
     image = mkOption {
       description = mdDoc "The docker image";
       type = types.str;
-      default = "stashapp/stash:v0.31.1";
+      default = "stashapp/stash:v0.32.1";
     };
 
     service.port = mkOption {
