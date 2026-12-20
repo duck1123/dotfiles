@@ -31,6 +31,14 @@ let
       subPath = "Music";
       size = "100Gi";
     };
+    # slskd's downloads, for the Soulseek plugin: the top-level
+    # slskd_downloads share slskd writes to, not the unrelated
+    # Downloads/slskd_downloads folder (which stays visible under /downloads).
+    slskd-downloads = {
+      mountPath = "/slskd_downloads";
+      subPath = "slskd_downloads";
+      size = "50Gi";
+    };
   };
 
   claimName = share: "${name}-${name}-${share}";
