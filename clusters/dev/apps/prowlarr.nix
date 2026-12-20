@@ -9,7 +9,7 @@
 
     apiKey = secrets.prowlarr.key;
     hostAffinity = "edgenix";
-    image = "linuxserver/prowlarr:2.6.5.5623-ls163";
+    image = "linuxserver/prowlarr:3.1.0.5799-ls173";
 
     ingressProvider = "traefik-lan";
     ingress.tls.enable = true;

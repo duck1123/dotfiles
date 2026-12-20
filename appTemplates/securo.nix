@@ -167,6 +167,11 @@ let
       suffix,
       command,
       ports ? [ ],
+      # Only the backend migrates. Every other role waits in Init until the
+      # schema is at head, as upstream's compose does with its `migrate`
+      # service and `alembic current --check-heads` entrypoint: otherwise a
+      # worker can start against a half-migrated database after an upgrade.
+      migrate ? false,
     }:
     {
       metadata.labels = {
@@ -191,6 +196,28 @@ let
           spec = {
             automountServiceAccountToken = true;
             serviceAccountName = "default";
+
+            initContainers = [
+              {
+                name = if migrate then "migrate" else "wait-for-migrations";
+                image = "ghcr.io/securo-finance/securo-backend:${cfg.image.tag}";
+                imagePullPolicy = "IfNotPresent";
+                command =
+                  if migrate then
+                    [
+                      "alembic"
+                      "upgrade"
+                      "head"
+                    ]
+                  else
+                    [
+                      "sh"
+                      "-c"
+                      "until alembic current --check-heads; do echo 'waiting for migrations'; sleep 10; done"
+                    ];
+                env = backendEnv cfg;
+              }
+            ];
 
             containers = [
               {
@@ -251,7 +278,7 @@ rec {
     image.tag = mkOption {
       description = mdDoc "The securo-backend/securo-frontend docker image tag (both track the same release version)";
       type = types.str;
-      default = "0.16.6";
+      default = "0.27.0";
     };
 
     secretKey = mkOption {
@@ -350,10 +377,14 @@ rec {
       deployments = {
         "${name}-backend" = mkDeployment {
           suffix = "backend";
+          migrate = true;
           command = [
-            "sh"
-            "-c"
-            "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+            "uvicorn"
+            "app.main:app"
+            "--host"
+            "0.0.0.0"
+            "--port"
+            "8000"
           ];
           ports = [
             {
