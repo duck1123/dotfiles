@@ -103,6 +103,17 @@ rec {
       default = "";
     };
 
+    xffTrustedHosts = mkOption {
+      description = mdDoc ''
+        Comma-separated networks whose X-Forwarded-For header SABnzbd trusts
+        (`xff_trusted_hosts`). The ingress controller proxies every request,
+        so this must cover its pod IPs; defaults to the k3s pod CIDR. An
+        untrusted XFF header gets "External internet access denied".
+      '';
+      type = types.str;
+      default = "10.42.0.0/16";
+    };
+
     debugLogging = mkOption {
       description = mdDoc "Enable debug logging in SABnzbd (log_level = 2)";
       type = types.bool;
@@ -194,6 +205,15 @@ rec {
                         echo "host_whitelist = $ALL_HOSTNAMES" >> "$CONFIG_FILE"
                       fi
                       echo "Hostname whitelist set to: $ALL_HOSTNAMES"
+
+                      # Trust X-Forwarded-For from the ingress controller. Configs
+                      # from before SABnzbd 5.x carry verify_xff_header = 0, which
+                      # makes 5.x reject every proxied request as external.
+                      sed -i '/^verify_xff_header/d' "$CONFIG_FILE"
+                      sed -i '/^xff_trusted_hosts/d' "$CONFIG_FILE"
+                      sed -i "/^\[misc\]/a verify_xff_header = 1" "$CONFIG_FILE"
+                      sed -i "/^\[misc\]/a xff_trusted_hosts = ${cfg.xffTrustedHosts}" "$CONFIG_FILE"
+                      echo "XFF trusted hosts set to: ${cfg.xffTrustedHosts}"
 
                       ${lib.optionalString cfg.debugLogging ''
                         # Enable debug logging if requested
