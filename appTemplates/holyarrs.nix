@@ -51,9 +51,11 @@ rec {
   uses-replicas = true;
 
   # /config holds HolyArrs' databases and holyarrs.key (the master key),
-  # so it must be local disk, never NFS.
+  # so it must be local disk, never NFS. It also holds the artwork cache
+  # (~3G after 11 days) and HolyArrs' own backups, and a backup needs about
+  # twice the database's size free.
   volumes = cfg: {
-    config.size = "5Gi";
+    config.size = "20Gi";
   };
 
   extraOptions = {
