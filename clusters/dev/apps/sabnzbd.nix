@@ -16,5 +16,9 @@
     };
 
     useProbes = false;
+
+    # HolyArrs hands SABnzbd a Prowlarr link to fetch each NZB from (the old
+    # arr apps upload the file itself), and the VPN proxy can't reach the LAN.
+    vpn.noProxy = [ config.services.prowlarr.ingress.domain ];
   };
 }

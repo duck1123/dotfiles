@@ -63,6 +63,12 @@ rec {
         type = types.str;
         default = "gluetun.gluetun";
       };
+
+      noProxy = mkOption {
+        description = mdDoc "Extra hosts to reach directly instead of through gluetun, which can't reach the LAN";
+        type = types.listOf types.str;
+        default = [ ];
+      };
     };
 
     nfs = {
@@ -284,7 +290,17 @@ rec {
                   }
                   {
                     name = "NO_PROXY";
-                    value = "localhost,127.0.0.1,.svc,.svc.cluster.local,${name}.${cfg.namespace},${name}.${cfg.namespace}.svc.cluster.local";
+                    value = lib.concatStringsSep "," (
+                      [
+                        "localhost"
+                        "127.0.0.1"
+                        ".svc"
+                        ".svc.cluster.local"
+                        "${name}.${cfg.namespace}"
+                        "${name}.${cfg.namespace}.svc.cluster.local"
+                      ]
+                      ++ cfg.vpn.noProxy
+                    );
                   }
                 ]);
                 ports = [
