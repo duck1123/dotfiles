@@ -2696,12 +2696,9 @@ rm -f /tmp/in.db'
 const NAS_HOST = "192.168.0.124"
 const NAS_ARCHIVE_SCRIPT = "scripts/nas-archive.sh"
 const NAS_ARCHIVE_BIN = "/usr/local/bin/nas-archive"
-# Share -> the *arr app whose database tracks folders in it, and where that
-# share is mounted in the app's pod.
-const NAS_ARR = {
-  TV: {app: "sonarr", table: "Series", root: "/tv"}
-  Movies: {app: "radarr", table: "Movies", root: "/movies"}
-}
+const HOLYARRS_API = "https://holyarrs.home.kronkltd.net/api/v1"
+# Share -> where HolyArrs has it mounted
+const NAS_LIBRARIES = {TV: "/tv", Movies: "/movies"}
 
 def sh-quote [s: string]: nothing -> string {
   $"'($s | str replace --all "'" "'\\''")'"
@@ -2749,35 +2746,61 @@ echo \"Started $unit\""
   print "Follow it with: nur nas archive-status"
 }
 
-# Unmonitor the series/movie a TV/<show> or Movies/<movie> folder belongs
-# to, so it isn't downloaded again. Writes the app's database, so only while
-# the app is stopped.
-def arr-unmonitor [rel: string]: nothing -> nothing {
-  let parts = ($rel | str trim --char "/" | split row "/")
-  let arr = ($NAS_ARR | get --optional ($parts | first))
-  if $arr == null { return }
-  if ($parts | length) != 2 {
-    print $"Note: ($rel) isn't a whole ($arr.app) folder; not changing what ($arr.app) monitors."
-    return
-  }
-  let running = (^kubectl get pods -n $arr.app --no-headers --ignore-not-found | str trim)
-  if ($running | is-not-empty) {
-    error make {msg: $"($arr.app) is running. Unmonitor ($parts | last) in its UI first, then re-run with --skip-arr."}
-  }
-  let path = $"($arr.root)/($parts | last)"
-  let sql = $"UPDATE \"($arr.table)\" SET \"Monitored\" = false WHERE \"Path\" = :'p' RETURNING \"Path\";"
-  let updated = (
-    try {
-      $sql | ^kubectl exec -i -n $PG_NS (pg-pod) -- env $"PGPASSWORD=(pg-password)" psql -h localhost -U $PG_USER -p $PG_PORT -d $arr.app -v ON_ERROR_STOP=1 -v $"p=($path)" -At -f -
-      | lines | where $it == $path
-    } catch { |err|
-      error make {msg: $"Failed to unmonitor ($path) in ($arr.app): ($err.msg)"}
+# Sign in to HolyArrs as the owner; returns the headers later calls need
+def holyarrs-login []: nothing -> record {
+  let data = (secret-load $SECRETS_DEFAULT_FILE)
+  let r = (
+    http post --full --allow-errors --max-time 30sec --content-type application/json $"($HOLYARRS_API)/auth/login" {
+      name: (secret-lookup $data "holyarrs.ownerUsername" $SECRETS_DEFAULT_FILE)
+      password: (secret-lookup $data "holyarrs.ownerPassword" $SECRETS_DEFAULT_FILE)
     }
   )
-  if ($updated | is-empty) {
-    print $"($arr.app) doesn't track ($path); nothing to unmonitor."
-  } else {
-    print $"Unmonitored ($path) in ($arr.app)."
+  if $r.status != 200 { error make {msg: $"HolyArrs refused the sign-in \(HTTP ($r.status))"} }
+  let cookie = (
+    $r.headers.response | where { ($in.name | str lowercase) == "set-cookie" } | get value
+    | each { split row ";" | first } | str join "; "
+  )
+  {Cookie: $cookie, "X-CSRF-Token": $r.body.csrf}
+}
+
+# Turn off "Keep up to date" in HolyArrs for the title a TV/<show> or
+# Movies/<movie> folder belongs to, so it isn't downloaded again.
+def holyarrs-stop [
+  rel: string
+  --dry-run # Ask HolyArrs to check the change without saving it
+]: nothing -> nothing {
+  let parts = ($rel | str trim --char "/" | split row "/")
+  let root = ($NAS_LIBRARIES | get --optional ($parts | first))
+  if $root == null { return }
+  if ($parts | length) != 2 {
+    print $"Note: ($rel) isn't a whole show or movie folder; not changing what HolyArrs keeps up to date."
+    return
+  }
+  let path = $"($root)/($parts | last)"
+  try {
+    let headers = (holyarrs-login)
+    let titles = (
+      http get --max-time 60sec --headers $headers $"($HOLYARRS_API)/titles" | get titles
+      | where { ($in.folder_path? | default "") == $path }
+    )
+    if ($titles | is-empty) {
+      print $"HolyArrs doesn't track ($path); nothing to stop."
+    }
+    for t in $titles {
+      if not $t.keep_up_to_date {
+        print $"HolyArrs already leaves ($t.name) alone."
+        continue
+      }
+      let query = if $dry_run { "?dry_run=1" } else { "" }
+      (
+        http put --max-time 30sec --headers $headers --content-type application/json
+          $"($HOLYARRS_API)/titles/($t.id)($query)" {keep_up_to_date: false}
+      ) | ignore
+      print $"(if $dry_run { 'Would stop' } else { 'Stopped' }) HolyArrs keeping ($t.name) up to date."
+    }
+    try { http post --max-time 10sec --headers $headers --content-type application/json $"($HOLYARRS_API)/auth/logout" {} | ignore }
+  } catch { |err|
+    error make {msg: $"Couldn't stop ($path) in HolyArrs: ($err.msg). Turn off Keep up to date in its UI, then re-run with --skip-holyarrs."}
   }
 }
 
@@ -2785,16 +2808,16 @@ def arr-unmonitor [rel: string]: nothing -> nothing {
 export def "nur nas archive" [
   path: string        # Under /volume1, e.g. "TV/Looney Tunes"
   --dry-run           # Show what would be copied; change nothing
-  --skip-arr          # Don't touch Sonarr/Radarr
+  --skip-holyarrs     # Don't touch HolyArrs
   --bwlimit: string = "60M" # Copy speed cap (rsync --bwlimit; 0 = none). Heavy I/O crashes this NAS.
 ]: nothing -> nothing {
+  if not $skip_holyarrs {
+    holyarrs-stop $path --dry-run=$dry_run
+  }
   if $dry_run {
     nas-archive-install
     nas-ssh $"sudo ($NAS_ARCHIVE_BIN) --dry-run -- (sh-quote $path)"
     return
-  }
-  if not $skip_arr {
-    arr-unmonitor $path
   }
   nas-archive-start $path [$"--bwlimit=(sh-quote $bwlimit)"] $bwlimit
 }
