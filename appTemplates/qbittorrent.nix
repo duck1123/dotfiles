@@ -389,25 +389,24 @@ rec {
                       "sh"
                       "-c"
                       ''
+                        # qBittorrent 5 reads these from [BitTorrent] as Session\*; it
+                        # ignores the old [Preferences] Downloads\* names and would
+                        # save to /config/Downloads, which no other app can see.
                         mkdir -p /config/qBittorrent
                         CONFIG_FILE="/config/qBittorrent/qBittorrent.conf"
-
-                        if [ ! -f "$CONFIG_FILE" ]; then
-                          cat > "$CONFIG_FILE" <<'EOF'
-                        [Preferences]
-                        Downloads\SavePath=/downloads/complete/
-                        Downloads\TempPath=/downloads/incomplete/
-                        Downloads\TempPathEnabled=true
-                        EOF
-                        else
-                          grep -q '^\[Preferences\]' "$CONFIG_FILE" || echo '[Preferences]' >> "$CONFIG_FILE"
-                          sed -i 's#^Downloads\\SavePath=.*#Downloads\\SavePath=/downloads/complete/#' "$CONFIG_FILE"
-                          grep -q '^Downloads\\SavePath=' "$CONFIG_FILE" || echo 'Downloads\SavePath=/downloads/complete/' >> "$CONFIG_FILE"
-                          sed -i 's#^Downloads\\TempPath=.*#Downloads\\TempPath=/downloads/incomplete/#' "$CONFIG_FILE"
-                          grep -q '^Downloads\\TempPath=' "$CONFIG_FILE" || echo 'Downloads\TempPath=/downloads/incomplete/' >> "$CONFIG_FILE"
-                          sed -i 's#^Downloads\\TempPathEnabled=.*#Downloads\\TempPathEnabled=true#' "$CONFIG_FILE"
-                          grep -q '^Downloads\\TempPathEnabled=' "$CONFIG_FILE" || echo 'Downloads\TempPathEnabled=true' >> "$CONFIG_FILE"
-                        fi
+                        touch "$CONFIG_FILE"
+                        sed -i '/^Downloads\\\(SavePath\|TempPath\|TempPathEnabled\)=/d' "$CONFIG_FILE"
+                        grep -q '^\[BitTorrent\]' "$CONFIG_FILE" || printf '\n[BitTorrent]\n' >> "$CONFIG_FILE"
+                        set_key() {
+                          sed -i "/^Session\\\\$1=/d" "$CONFIG_FILE"
+                          sed -i "s#^\[BitTorrent\]#&\nSession\\\\$1=$2#" "$CONFIG_FILE"
+                        }
+                        set_key DefaultSavePath /downloads/torrents/complete
+                        set_key TempPath /downloads/torrents/incomplete
+                        set_key TempPathEnabled true
+                        # Save into the category's folder (movies, tv) for torrents
+                        # other apps add, which aren't in automatic mode.
+                        set_key UseCategoryPathsInManualMode true
                       ''
                     ];
                     volumeMounts = [
